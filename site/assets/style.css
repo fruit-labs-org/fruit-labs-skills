@@ -51,7 +51,6 @@ main:focus { outline: none; }
   .menu-open .nav { display: flex; }
   .nav a { padding: 14px 16px; font-size: 17px; border-radius: 16px; white-space: normal; }
 }
-}
 
 /* Buttons */
 .btn { --h: 44px; min-height: var(--h); padding: 0 18px; border: 0; border-radius: 999px; font: 600 15px/1 var(--fd-font-sans); display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none; white-space: nowrap; transition: filter .15s, transform .1s; }
@@ -218,11 +217,18 @@ input[type='checkbox'] { width: 20px; height: 20px; accent-color: var(--grape); 
 .note-caveat { border-left: 4px solid var(--fd-warning); padding: 8px 14px; background: var(--fd-warning-tint); border-radius: 0 12px 12px 0; font-size: 14px; margin: 0; }
 
 /* Search */
-.search { position: relative; max-width: 560px; }
-.results { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
-.results li a { display: block; padding: 12px 16px; background: var(--fd-surface); border-radius: 16px; box-shadow: var(--fd-shadow-card); text-decoration: none; color: var(--fd-label); }
+.search { position: relative; }
+.search input { max-width: 560px; }
+.results { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.results li a { display: block; height: 100%; box-sizing: border-box; overflow-wrap: anywhere; padding: 12px 16px; background: var(--fd-surface); border-radius: 16px; box-shadow: var(--fd-shadow-card); text-decoration: none; color: var(--fd-label); }
 .results li a:hover { box-shadow: var(--fd-shadow-float); }
 .results small { display: block; color: var(--fd-label-2); font-size: 14px; margin-top: 2px; }
+@media (max-width: 760px) {
+  .results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .results li a { padding: 14px; }
+  .results strong { font-size: 15px; line-height: 1.3; }
+  .results small { font-size: 13px; margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+}
 
 /* Footer */
 .foot { width: min(var(--page), calc(100% - 16px)); margin: 80px auto 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 24px 28px; background: var(--fd-surface); border-radius: 30px; box-shadow: var(--fd-shadow-card); color: var(--fd-label-2); font-size: 15px; }
