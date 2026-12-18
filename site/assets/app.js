@@ -254,7 +254,7 @@ function initPicker(root) {
 }
 
 // Mobile: dropdown menu under the floating bar
-const menuBtn = $('#menu'), navEl = $('#mainnav');
+const menuBtn = $('#menu'), navEl = $('#side');
 if (menuBtn && navEl) {
   const set = (open) => {
     document.body.classList.toggle('menu-open', open);
@@ -264,6 +264,15 @@ if (menuBtn && navEl) {
   menuBtn.addEventListener('click', () => set(!document.body.classList.contains('menu-open')));
   navEl.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.top')) set(false); });
-  matchMedia('(min-width: 761px)').addEventListener('change', () => set(false));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.top, .side')) set(false); });
+  matchMedia('(min-width: 861px)').addEventListener('change', () => set(false));
+}
+
+// Search palette: the search button, or Cmd/Ctrl+K
+const palette = $('#palette'), searchBtn = $('#search');
+if (palette?.showModal) {
+  const openPalette = () => { if (!palette.open) palette.showModal(); $('input', palette).focus(); };
+  searchBtn?.addEventListener('click', (e) => { e.preventDefault(); openPalette(); });
+  document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); } });
+  palette.addEventListener('click', (e) => { if (e.target === palette) palette.close(); });
 }

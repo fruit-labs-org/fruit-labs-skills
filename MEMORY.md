@@ -19,5 +19,7 @@ v1.0.0 is live at https://skills.fruitlabs.online (163 skills, 24 domains). Keep
 - 2026-12-18: Hosted as a Cloudflare Worker with static assets (`npx wrangler@4 deploy`), on the Fruit Labs account.
 - 2026-12-18: Mobile navbar is the floating pill with menu button and dropdown card, same as Fruit Design (user's choice; not a full-screen overlay).
 
+- 2026-12-18: The site UI follows Fruit Design (user's main requirement): same tokens, self-hosted DM Sans, bar, hero, step blocks, cards, menu and search palette. Source of truth: fruit-labs-design/apps/web/src/app/globals.css. Header wordmark is "Fruit Skills".
+
 ## Log
 - 2026-12-18: Repo public, tag v1.0.0, site live, linked from fruitlabs.online.

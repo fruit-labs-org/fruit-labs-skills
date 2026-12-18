@@ -203,6 +203,7 @@ function layout({ title, description = '', path: p, body, nav = '', head = '', b
 <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Fruit Labs Skills changelog" href="/feed.xml">
+<link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${assetV.css}">
 <script>${THEME_JS}</script>
 <script type="module" src="/assets/app.js?v=${assetV.js}"></script>
@@ -210,19 +211,21 @@ ${head}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <a class="brand" href="/">${MARK}<span>Fruit Labs <span>Skills</span></span></a>
-  <nav class="nav" id="mainnav" aria-label="Main">${NAV.map(([n, h]) => `<a href="${h}"${nav === h ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-  <a class="icon-btn search-btn" href="/domains/" aria-label="Browse and search skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
-  <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
+  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <a class="brand" href="/">${MARK}<span>Fruit Skills</span></a>
+  <nav class="nav" aria-label="Main">${NAV.map(([n, h]) => `<a href="${h}"${nav === h ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+  <a class="icon-btn" id="search" href="/domains/" aria-label="Search skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
+  <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
 </header>
+<nav class="side" id="side" aria-label="All pages"><p>Pages</p>${NAV.map(([n, h]) => `<a href="${h}"${p === h ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a href="/guides/templates/"${p === '/guides/templates/' ? ' aria-current="page"' : ''}>Project templates</a><a href="${GH}">GitHub</a><p>Domains</p>${domains.map((d) => `<a class="dom" href="${url.domain(d.slug)}"${p === url.domain(d.slug) ? ' aria-current="page"' : ''}><i class="sdot dot-${d.color}"></i>${e(d.title)}<span>${d.skills.length}</span></a>`).join('')}</nav>
 <main id="main" tabindex="-1" class="wrap">
 ${body}
 </main>
 <footer class="foot">
-  <p><a href="https://fruitlabs.online">By Fruit Labs</a> · <a href="https://www.vishwanath.space">Founder portfolio</a></p>
+  <div><a class="brand" href="/">${MARK}<span>Fruit Skills</span></a><p><a href="https://fruitlabs.online">By Fruit Labs</a> · <a href="https://www.vishwanath.space">Founder portfolio</a></p></div>
   <nav aria-label="Footer"><a href="${GH}">GitHub</a><a href="${GH}/blob/${BRANCH}/LICENSE">MIT licence</a><a href="/changelog/">Changelog</a><a href="/feed.xml">RSS</a><a href="/skills.json">skills.json</a><a href="/llms.txt">llms.txt</a></nav>
 </footer>
+<dialog class="palette" id="palette" aria-label="Search skills">${searchBox('q-palette')}</dialog>
 <div id="live" class="sr-only" aria-live="polite"></div>
 </body>
 </html>
@@ -236,6 +239,7 @@ const codebox = (id, label, text, hint = '', attrs = '') =>
 const outbox = (key, label, text, hint = '', extra = '') =>
   `<div class="codebox"${extra}><div class="codebox-head"><h4 id="out-${key}-h">${label}</h4><button class="btn btn-sm btn-gray" type="button" data-copy="#out-${key}" aria-describedby="out-${key}-h">Copy</button></div><pre id="out-${key}" data-out="${key}" tabindex="0" aria-labelledby="out-${key}-h">${e(text)}</pre>${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
 
+function searchBox(id) { return `<div class="search" data-search role="search"><label class="sr-only" for="${id}">Search skills</label><input type="search" id="${id}" placeholder="Search ${SKILLS.length} skills: logo, invoice, blender, landing page…" autocomplete="off"><p class="search-status small muted" aria-live="polite"></p><ul class="results"></ul></div>`; }
 function levelBadge(level) {
   if (!level) return '';
   const tip = { proven: 'Proven: method used on real paid work', starter: 'Starter: researched, not yet proven on a job', 'third-party': 'Third-party: bundled from another author under its licence' }[level];
@@ -251,6 +255,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 {
   const css = read(path.join(HERE, 'assets/tokens.css')) + '\n' + read(path.join(HERE, 'assets/style.css'));
+  fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+  fs.copyFileSync(path.join(HERE, 'assets/dm-sans.woff2'), path.join(OUT, 'assets/dm-sans.woff2'));
   assetV.css = sha256(css).slice(0, 10);
   write('assets/site.css', css);
   const core = read(path.join(HERE, 'assets/install-core.mjs'));
@@ -425,7 +431,6 @@ ${d.credit?.licenseFile ? `<p><a href="/raw/${d.slug}/${d.credit.licenseFile}">F
 }
 const domainCard = (d) => `<li class="card"><div class="tile t-${d.color}" aria-hidden="true">${e(d.title.replace(/[^A-Za-z0-9]/g, '').slice(0, 2))}</div><h3><a class="stretch" href="${url.domain(d.slug)}">${e(d.title)}</a></h3><p>${e(clip(d.summary || '', 160))}</p><p class="meta">${d.skills.length} skill${d.skills.length === 1 ? '' : 's'}${d.credit ? ` · by ${e(d.credit.by)}` : ''}</p></li>`;
 const domainGrid = () => `<ul class="grid" style="list-style:none;padding:0;margin:0">${domains.map(domainCard).join('\n')}</ul>`;
-const searchBox = (id) => `<div class="search" data-search role="search"><label class="sr-only" for="${id}">Search skills</label><input type="search" id="${id}" placeholder="Search ${SKILLS.length} skills: logo, invoice, blender, landing page…" autocomplete="off"><p class="search-status small muted" aria-live="polite"></p><ul class="results"></ul></div>`;
 
 page('/domains/', layout({ title: 'Domains', description: 'Every Fruit Labs Skills domain.', path: '/domains/', nav: '/domains/', body: `${phead({ title: 'Domains', lead: `${SKILLS.length} skills in ${domains.length} domains, grouped by profession.` })}${searchBox('q-domains')}<div style="margin-top:24px">${domainGrid()}</div>` }));
 
@@ -454,12 +459,20 @@ ${picker()}
   const allPlugin = [`/plugin marketplace add ${REPO}`, '/plugin install all@fruit-labs-skills'].join('\n');
   const levelCount = (l) => SKILLS.filter((s) => s.level === l).length;
   const body = `<section class="hero">
-<div><h1>Expert skills for every field, for any AI</h1>
-<p class="lead">Learned from real-time work across every field. Install once and your agent asks the right questions, follows a proven method and checks its work before it calls it done.</p>
+<div class="hero-copy"><h1>Expert skills for every field.</h1>
+<p class="lead">For any AI agent, learned from real-time work. Install once and your agent asks the right questions, follows a proven method and checks its work before it calls it done.</p>
 <div class="actions"><a class="btn btn-filled btn-lg" href="/install/">Install in 1 minute</a><a class="btn btn-gray btn-lg" href="/domains/">Browse ${domains.length} domains</a></div>
-<ul class="stats"><li><strong>${SKILLS.length}</strong>skills</li><li><strong>${domains.length}</strong>domains</li><li><strong>${levelCount('proven')}</strong>proven on real work</li><li><strong>Free</strong>open source (MIT)</li></ul></div>
-${BERRIES('hero-art')}
+</div>
+<div class="stage">${BERRIES('berry-stage')}
+<div class="glass g1"><div><p class="ui-title">Who will use this website? <span>1 of 3</span></p><ul class="ui-list"><li class="on">Local customers <span>Recommended</span></li><li>Other businesses</li><li>You decide</li></ul></div></div>
+<div class="glass g2"><div class="stat-tiles"><p class="stat" style="margin:0">Skills<strong>${SKILLS.length}</strong>${levelCount('proven')} proven on real work</p><p class="stat" style="margin:0">Domains<strong>${domains.length}</strong>Free and open source</p></div></div>
+</div>
 </section>
+<ol class="stands" id="steps" aria-label="Install in 1 minute">
+<li class="stand on-cherry">${BERRIES('crop')}<h2>1. Pick</h2><p>All skills, a bundle, whole domains or single skills. Then your agent, and global or project.</p><div class="step-end"><a class="btn btn-lg btn-white" href="/install/">Open the installer</a></div></li>
+<li class="stand on-tangerine">${BERRIES('crop')}<h2>2. Copy</h2><p>One prompt for your agent, or a one-line command for your terminal.</p><div class="step-end"><div class="step-ui"><p>Install the Fruit Labs skills I picked. Show me the files and ask before writing.</p></div></div></li>
+<li class="stand on-grape">${BERRIES('crop')}<h2>3. Paste</h2><p>Your agent checks every file and asks before it writes anything.</p><div class="step-end"><div class="step-ui"><p class="ui-title">Installing skills <span>2 of 3</span></p><ul class="ui-list"><li><i class="sdot dot-kiwi"></i>Show the file list</li><li><i class="sdot dot-kiwi"></i>Check every checksum</li><li><i class="sdot dot-blueberry"></i>Ask before writing</li></ul></div></div></li>
+</ol>
 <section class="block" aria-labelledby="what"><h2 id="what">What a skill is</h2><p class="lead">A folder of expert know-how that any agent reads only when your task needs it. <a href="/guides/what-are-skills/">Learn more</a>.</p>
 <ul class="grid features" style="list-style:none;padding:0;margin:0">
 ${feature('layers', 'grape', 'Progressive loading saves tokens', 'The agent sees one short description per skill. It opens the full method, and its references, only when a task matches.')}
@@ -467,19 +480,15 @@ ${feature('ask', 'cherry', 'Intake questions', 'Only the questions that change t
 ${feature('levels', 'tangerine', 'Output levels', '<code>quick</code>, <code>standard</code>, <code>detailed</code> or <code>expert</code>, for a beginner, pro or client-ready audience.')}
 ${feature('check', 'kiwi', 'Testing built in', 'A quality bar mapped to real standards, and a "verify before done" step the agent must run and show you.')}
 </ul></section>
-<section class="block" aria-labelledby="one-minute"><h2 id="one-minute">Install in 1 minute</h2><p class="lead">Works with Claude Code, Codex, Cursor, Gemini CLI, OpenCode, GitHub Copilot and any agent that reads <code>SKILL.md</code>.</p>
-<ol class="steps" style="list-style:none;padding:0;margin:0 0 20px">
-<li class="card"><h3>Pick</h3><p>All skills, a bundle, whole domains or single skills. Then your agent, and global or project scope.</p></li>
-<li class="card"><h3>Copy</h3><p>One prompt for your agent, or a one-line command for your terminal.</p></li>
-<li class="card"><h3>Paste</h3><p>Your agent shows the file list, checks every checksum and asks before writing anything.</p></li>
-</ol>
-<div class="actions" style="margin-bottom:20px"><a class="btn btn-filled" href="/install/">Open the installer</a><a class="btn btn-gray" href="/guides/installing/">Global or project?</a></div>
-${codebox('home-plugin', 'Using Claude Code? Install everything as a plugin', allPlugin, 'Or install one domain: <code>/plugin install &lt;domain&gt;@fruit-labs-skills</code>.')}
+<section class="block" aria-labelledby="claude-code"><h2 id="claude-code">Using Claude Code?</h2><p class="lead">Install everything as a plugin. It also works with Codex, Cursor, Gemini CLI, OpenCode, GitHub Copilot and any agent that reads <code>SKILL.md</code>.</p>
+${codebox('home-plugin', 'Paste into Claude Code', allPlugin, 'Or install one domain: <code>/plugin install &lt;domain&gt;@fruit-labs-skills</code>.')}
+<div class="actions"><a class="btn btn-filled" href="/install/">Open the installer</a><a class="btn btn-gray" href="/guides/installing/">Global or project?</a></div>
 </section>
 <section class="block" aria-labelledby="domains-h"><div class="block-head"><div><h2 id="domains-h">Domains</h2><p class="lead">Grouped by profession. Each has a printable cheatsheet.</p></div></div>
 ${searchBox('q-home')}<div style="margin-top:20px">${domainGrid()}</div></section>
 <section class="block" aria-labelledby="bundles-h"><h2 id="bundles-h">Bundles</h2><p class="lead">Ready-made sets for common kinds of work. Open one in the installer and adjust.</p>
-<ul class="grid" style="list-style:none;padding:0;margin:0">${BUNDLES.map((b) => `<li class="card"><div class="tile t-${b.color || 'grape'}" aria-hidden="true">${b.ids.length}</div><h3><a class="stretch" href="/install/?bundle=${b.id}">${e(b.name)}</a></h3><p>${e(b.blurb || '')}</p><p class="meta">${b.ids.length} skill${b.ids.length === 1 ? '' : 's'}</p></li>`).join('')}</ul></section>`;
+<ul class="grid" style="list-style:none;padding:0;margin:0">${BUNDLES.map((b) => `<li class="card"><div class="tile t-${b.color || 'grape'}" aria-hidden="true">${b.ids.length}</div><h3><a class="stretch" href="/install/?bundle=${b.id}">${e(b.name)}</a></h3><p>${e(b.blurb || '')}</p><p class="meta">${b.ids.length} skill${b.ids.length === 1 ? '' : 's'}</p></li>`).join('')}</ul></section>
+<section class="cta on-grape">${BERRIES('crop')}<h2>Try it on your next task.</h2><p>One prompt is all it takes to start.</p><a class="btn btn-lg btn-white" href="/install/">Install in 1 minute</a></section>`;
   page('/', layout({ title: 'Home', path: '/', body, bodyClass: 'home' }));
 }
 
