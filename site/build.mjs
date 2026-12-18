@@ -210,8 +210,10 @@ ${head}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
+  <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <a class="brand" href="/">${MARK}<span>Fruit Labs <span>Skills</span></span></a>
-  <nav class="nav" aria-label="Main">${NAV.map(([n, h]) => `<a href="${h}"${nav === h ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+  <nav class="nav" id="mainnav" aria-label="Main">${NAV.map(([n, h]) => `<a href="${h}"${nav === h ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+  <a class="icon-btn search-btn" href="/domains/" aria-label="Browse and search skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
   <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button>
 </header>
 <main id="main" tabindex="-1" class="wrap">

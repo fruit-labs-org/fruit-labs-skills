@@ -36,11 +36,21 @@ main:focus { outline: none; }
 .icon-btn { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--fd-label); display: inline-grid; place-items: center; cursor: pointer; }
 .icon-btn:hover { background: var(--fd-fill); }
 .icon-btn svg { width: 20px; height: 20px; }
+.menu-btn, .search-btn, .menu-btn .i-close { display: none; }
 @media (max-width: 760px) {
-  /* floating pill, full width of the screen on mobile, links spread across the second row */
-  .top { flex-wrap: wrap; width: calc(100% - 16px); border-radius: 26px; padding: 6px 8px; }
-  .nav { order: 3; width: 100%; justify-content: space-between; border-top: 1px solid var(--fd-separator); padding-top: 4px; }
-  .nav a { padding: 10px; font-size: 14px; }
+  /* floating pill: menu button, brand, search + theme; the links open as a dropdown card */
+  .top { flex-wrap: nowrap; width: calc(100% - 16px); gap: 8px; padding: 6px; }
+  .menu-btn, .search-btn { display: inline-grid; background: var(--fd-fill); }
+  .top .icon-btn { background: var(--fd-fill); }
+  .brand { margin-right: auto; }
+  .menu-open .menu-btn .i-open { display: none; }
+  .menu-open .menu-btn .i-close { display: block; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); flex-direction: column; gap: 2px; padding: 10px; overflow: visible;
+    background: var(--fd-glass-strong); -webkit-backdrop-filter: blur(var(--fd-blur-glass)) saturate(180%); backdrop-filter: blur(var(--fd-blur-glass)) saturate(180%);
+    border: 1px solid var(--fd-separator); border-radius: 26px; box-shadow: var(--fd-shadow-float); }
+  .menu-open .nav { display: flex; }
+  .nav a { padding: 14px 16px; font-size: 17px; border-radius: 16px; white-space: normal; }
+}
 }
 
 /* Buttons */

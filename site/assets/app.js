@@ -252,3 +252,18 @@ function initPicker(root) {
     if (status) status.textContent = 'Could not load skills.json, so the outputs show the default (all skills). Reload to try again.';
   });
 }
+
+// Mobile: dropdown menu under the floating bar
+const menuBtn = $('#menu'), navEl = $('#mainnav');
+if (menuBtn && navEl) {
+  const set = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  menuBtn.addEventListener('click', () => set(!document.body.classList.contains('menu-open')));
+  navEl.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.top')) set(false); });
+  matchMedia('(min-width: 761px)').addEventListener('change', () => set(false));
+}
