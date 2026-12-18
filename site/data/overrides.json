@@ -1,0 +1,16 @@
+{
+  "note": "Site-only facts for skills or domains whose files lack Fruit Labs metadata. Frontmatter always wins when it has the value.",
+  "skills": {
+    "skills-manager-cli": { "level": "proven" },
+    "blender-3d-film": { "level": "proven" }
+  },
+  "credits": {
+    "voice-ai-elevenlabs": {
+      "by": "ElevenLabs",
+      "license": "MIT",
+      "source": "https://github.com/elevenlabs/skills",
+      "notice": "NOTICE.md",
+      "licenseFile": "LICENSE-ElevenLabs.txt"
+    }
+  }
+}

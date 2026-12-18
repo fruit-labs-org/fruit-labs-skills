@@ -1,0 +1,7 @@
+status,project,updated,age_days,agent,goal,next_step,in_progress,blockers,first_blocker,lines
+BLOCKED,docs-site,2026-12-10,8,codex,Move the docs to the new static generator without breaking old URLs.,Finish redirect map from docs/redirects.csv,1,2,Waiting on the user: keep /v1 docs online or archive them?,16
+NO-DATE,no-date,,,,Something,Do it,0,0,,8
+STALE,mobile-app,2026-11-02,46,cursor,Release 2.3 with offline mode.,Re-run the store build after the signing key rotation,0,0,,11
+NO-NEXT,old-tool,2026-12-12,6,opencode,Archive candidate; nothing planned.,,0,0,,8
+ACTIVE,shop-api,2026-12-17,1,claude-code,Add idempotent checkout webhooks so retries never double-charge.,Write the dedupe insert with ON CONFLICT DO NOTHING and a test that replays the same event twice,1,0,,23
+READY,client-work/landing,2026-12-18,0,gemini,Landing page hero rewrite | A/B test ready,Ship variant B copy to staging and screenshot both breakpoints,0,0,,11

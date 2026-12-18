@@ -1,0 +1,18 @@
+%% Optional: native swimlane diagram. Needs Mermaid >= 13 for the `swimlane`
+%% keyword (11.16-12.x use `swimlane-beta`). Many renderers lag behind, so
+%% prefer the flowchart + subgraph form unless you confirmed the version.
+swimlane LR
+    subgraph REQ [Requester]
+        submit[Submit PO]
+    end
+    subgraph SYS [ERP system]
+        check{Over limit?}
+        send[Send to supplier]
+    end
+    subgraph MGR [Budget owner]
+        approve[Approve]
+    end
+    submit --> check
+    check -->|No| send
+    check -->|Yes| approve
+    approve --> send

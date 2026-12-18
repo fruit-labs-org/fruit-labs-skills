@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Business card 85x55 mm, 3 mm bleed, 2 sides</title>
+<!--
+  Render:  ../../graphic-design-render-toolchain/scripts/render_html.sh card.html card.pdf
+  Preview: open card.html#guides  (red = trim, blue dashed = 4 mm safe zone)
+  Fonts:   put licensed static .ttf/.otf/.woff2 files in ./fonts and fix the @font-face URLs.
+           Without them the render falls back to a system font, which Chrome embeds as
+           Type 3 (some printers reject it). The preflight script warns about this.
+-->
+<style>
+  @font-face { font-family: "Brand Sans"; src: url("fonts/BrandSans-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Brand Sans"; src: url("fonts/BrandSans-SemiBold.ttf"); font-weight: 600; }
+  :root {
+    --trim-w: 85mm; --trim-h: 55mm; --bleed: 3mm; --safe: 4mm;
+    --ink: #1d1d1f;       /* body text: set to 100 K at the CMYK stage */
+    --brand: #0b6e4f;     /* brand colour: agree a CMYK value with the printer */
+    --paper: #ffffff;
+  }
+  @page { size: 91mm 61mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Brand Sans", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 91mm; height: 61mm; overflow: hidden; break-after: page; background: var(--paper); }
+  .page:last-child { break-after: auto; }
+  .safe { position: absolute; left: calc(var(--bleed) + var(--safe)); top: calc(var(--bleed) + var(--safe));
+          width: calc(var(--trim-w) - 2 * var(--safe)); height: calc(var(--trim-h) - 2 * var(--safe)); }
+
+  /* FRONT: name, role, contact. Hierarchy: name > role > contact. Min 7 pt for contact text. */
+  .front .safe { display: flex; flex-direction: column; justify-content: space-between; }
+  .name { font-size: 11pt; font-weight: 600; letter-spacing: 0.01em; margin: 0; }
+  .role { font-size: 7.5pt; margin: 1mm 0 0; color: #555; }
+  .contact { font-size: 7pt; line-height: 1.45; margin: 0; text-align: right; }
+  .mark { width: 9mm; height: 9mm; }
+  .row { display: flex; justify-content: space-between; align-items: flex-end; }
+
+  /* BACK: full-bleed brand colour, logo centred. The colour runs into the bleed. */
+  .back { background: var(--brand); }
+  .back .safe { display: flex; align-items: center; justify-content: center; }
+  .back svg { width: 22mm; height: auto; }
+
+  .guide { display: none; position: absolute; pointer-events: none; }
+  .guides .trim { display: block; left: var(--bleed); top: var(--bleed); width: var(--trim-w); height: var(--trim-h); outline: 0.2mm solid red; }
+  .guides .safe-g { display: block; left: calc(var(--bleed) + var(--safe)); top: calc(var(--bleed) + var(--safe));
+                    width: calc(var(--trim-w) - 2 * var(--safe)); height: calc(var(--trim-h) - 2 * var(--safe)); outline: 0.2mm dashed blue; }
+</style>
+<script>if (location.hash === "#guides") document.documentElement.classList.add("guides");</script>
+</head>
+<body>
+  <section class="page front">
+    <div class="safe">
+      <div>
+        <p class="name">Alex Example</p>
+        <p class="role">Founder &amp; Head Baker</p>
+      </div>
+      <div class="row">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0b6e4f"/><path d="M18 34 L28 44 L46 20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="contact">+00 000 000 000<br>hello@example.com<br>example.com</p>
+      </div>
+    </div>
+    <div class="guide trim"></div><div class="guide safe-g"></div>
+  </section>
+  <section class="page back">
+    <div class="safe">
+      <svg viewBox="0 0 64 64" aria-label="Logo"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M18 34 L28 44 L46 20" fill="none" stroke="#0b6e4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="guide trim"></div><div class="guide safe-g"></div>
+  </section>
+</body>
+</html>

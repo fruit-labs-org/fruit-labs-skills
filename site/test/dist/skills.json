@@ -1,0 +1,167 @@
+{
+  "name": "Fruit Labs Skills",
+  "site": "https://skills.fruitlabs.online",
+  "repo": "https://github.com/fruit-labs-org/fruit-labs-skills",
+  "ref": "main",
+  "version": "0.9.0",
+  "generated": "2026-12-18T13:47:20.591Z",
+  "archive": "https://codeload.github.com/fruit-labs-org/fruit-labs-skills/tar.gz/refs/heads/main",
+  "hash_note": "files[].sha256 is the sha256 of each file. sha256 is the sha256 of the lines \"<file sha256>  <path>\\n\" for all files, sorted by path.",
+  "count": 4,
+  "domains": [
+    {
+      "slug": "demo-broken",
+      "title": "Demo Broken",
+      "summary": "",
+      "skills": 1,
+      "page_url": "https://skills.fruitlabs.online/domains/demo-broken/"
+    },
+    {
+      "slug": "demo-empty",
+      "title": "Demo Empty",
+      "summary": "",
+      "skills": 0,
+      "page_url": "https://skills.fruitlabs.online/domains/demo-empty/"
+    },
+    {
+      "slug": "demo-thirdparty",
+      "title": "Vendor tools (demo)",
+      "summary": "Third-party fixture skills. See NOTICE.md.",
+      "skills": 1,
+      "page_url": "https://skills.fruitlabs.online/domains/demo-thirdparty/"
+    },
+    {
+      "slug": "demo-writing",
+      "title": "Writing (demo)",
+      "summary": "Fixture domain for the site build. Copy, edits and tone of voice.",
+      "skills": 2,
+      "page_url": "https://skills.fruitlabs.online/domains/demo-writing/"
+    }
+  ],
+  "skills": [
+    {
+      "id": "demo-broken/bad-frontmatter",
+      "name": "bad-frontmatter",
+      "title": "Bad frontmatter",
+      "domain": "demo-broken",
+      "domain_title": "Demo Broken",
+      "description": "",
+      "level": null,
+      "third_party": false,
+      "author": "Fruit Labs",
+      "license": null,
+      "version": null,
+      "last_verified": null,
+      "path": "domains/demo-broken/skills/bad-frontmatter",
+      "raw_url": "https://skills.fruitlabs.online/raw/demo-broken/bad-frontmatter/SKILL.md",
+      "github_raw_url": "https://raw.githubusercontent.com/fruit-labs-org/fruit-labs-skills/main/domains/demo-broken/skills/bad-frontmatter/SKILL.md",
+      "page_url": "https://skills.fruitlabs.online/domains/demo-broken/skills/bad-frontmatter/",
+      "sha256": "370cd56407860e7f1232c8c7bfb8a6364b65f3dbb0cc1aa4322e603d7ced83bd",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "a363de9284c5eaacc8715f2b3b9084c0bcd8739a60694e27d1e1703df1c87dc2",
+          "bytes": 82
+        }
+      ]
+    },
+    {
+      "id": "demo-thirdparty/demo-vendor-tool",
+      "name": "demo-vendor-tool",
+      "title": "Vendor tool",
+      "domain": "demo-thirdparty",
+      "domain_title": "Vendor tools (demo)",
+      "description": "Use the vendor tool. Fixture for third-party detection by author.",
+      "level": "third-party",
+      "third_party": true,
+      "author": "Example Vendor",
+      "license": "MIT",
+      "version": "2.0",
+      "last_verified": null,
+      "path": "domains/demo-thirdparty/skills/demo-vendor-tool",
+      "raw_url": "https://skills.fruitlabs.online/raw/demo-thirdparty/demo-vendor-tool/SKILL.md",
+      "github_raw_url": "https://raw.githubusercontent.com/fruit-labs-org/fruit-labs-skills/main/domains/demo-thirdparty/skills/demo-vendor-tool/SKILL.md",
+      "page_url": "https://skills.fruitlabs.online/domains/demo-thirdparty/skills/demo-vendor-tool/",
+      "sha256": "7a7ca37773f600061d6a3b51b4ab3b47c41c3118f3b3287abc63136a3234468d",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "2bb15d3b42aa73fd8d1410e5bada4c09a49b5750e54f04c54a3edd95577a1064",
+          "bytes": 197
+        }
+      ]
+    },
+    {
+      "id": "demo-writing/demo-copywriting",
+      "name": "demo-copywriting",
+      "title": "Copywriting",
+      "domain": "demo-writing",
+      "domain_title": "Writing (demo)",
+      "description": "Write conversion copy for landing pages, ads and emails. Use when the user asks for \"copy\", \"a headline\", \"sales email\" or \"rewrite this to sell\". Fixture skill for the site build.",
+      "level": "proven",
+      "third_party": false,
+      "author": "Fruit Labs",
+      "license": "MIT",
+      "version": "1.2.0",
+      "last_verified": "2026-12-18",
+      "path": "domains/demo-writing/skills/demo-copywriting",
+      "raw_url": "https://skills.fruitlabs.online/raw/demo-writing/demo-copywriting/SKILL.md",
+      "github_raw_url": "https://raw.githubusercontent.com/fruit-labs-org/fruit-labs-skills/main/domains/demo-writing/skills/demo-copywriting/SKILL.md",
+      "page_url": "https://skills.fruitlabs.online/domains/demo-writing/skills/demo-copywriting/",
+      "sha256": "9bbe1b5c7b268f4c361d4c4465d1b471497c5f93805f0c691bcf9f5d7a60b2c6",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "70317c2485f1d74ca840388b759bdbd28ae001a630f9f5eef46dab97f63d94a0",
+          "bytes": 886
+        },
+        {
+          "path": "examples/a.md",
+          "sha256": "72658c1ae3f210299283f5c3883da33dbf7075c49df1adca6ffbdf0694a91ea4",
+          "bytes": 33
+        },
+        {
+          "path": "references/sources.md",
+          "sha256": "4dcf096301939b64b1b42f592dbfbcfa882c2ba4d88bc7ebb2fa2a0da44aa717",
+          "bytes": 79
+        },
+        {
+          "path": "references/sub/deep.md",
+          "sha256": "e13458b5a4cd603f477a99d61ae506b5d8d70268510625b3c9dc1e6f31ea6390",
+          "bytes": 59
+        },
+        {
+          "path": "scripts/count.sh",
+          "sha256": "2e3a6bc3a1c6a8937d5996b29f652d1b65083f9ef4d997f2f56cc2be825bd310",
+          "bytes": 21
+        }
+      ]
+    },
+    {
+      "id": "demo-writing/demo-edge-cases",
+      "name": "demo-edge-cases",
+      "title": "Edge cases & <script>alert(1)</script>",
+      "domain": "demo-writing",
+      "domain_title": "Writing (demo)",
+      "description": "Markdown torture test with a folded description over three lines. Use when testing the renderer.",
+      "level": "starter",
+      "third_party": false,
+      "author": "Fruit Labs",
+      "license": null,
+      "version": null,
+      "last_verified": null,
+      "path": "domains/demo-writing/skills/demo-edge-cases",
+      "raw_url": "https://skills.fruitlabs.online/raw/demo-writing/demo-edge-cases/SKILL.md",
+      "github_raw_url": "https://raw.githubusercontent.com/fruit-labs-org/fruit-labs-skills/main/domains/demo-writing/skills/demo-edge-cases/SKILL.md",
+      "page_url": "https://skills.fruitlabs.online/domains/demo-writing/skills/demo-edge-cases/",
+      "sha256": "de4bda7c8b3ae50a4ca9c980c655ef58cf44f4a40d53236a1019776ea89f6754",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "487a37f31dc31b60370df86f6df1ce2456f00cf21564af4336fd4effc10f7ed4",
+          "bytes": 944
+        }
+      ]
+    }
+  ]
+}

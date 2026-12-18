@@ -1,0 +1,57 @@
+{
+  "note": "Bundles pick domains by exact slug (domains) and by name pattern (match, a regex tested against the slug), plus single skills (skills: \"domain/skill\"). Missing domains are skipped, so bundles grow as domains are added. The build warns about named slugs that don't exist.",
+  "bundles": [
+    {
+      "id": "freelancer-starter",
+      "name": "Freelancer starter",
+      "blurb": "Win the job, do the work, get paid: proposals, a site, social posts and the router skill.",
+      "color": "tangerine",
+      "domains": ["business-documents", "social-media-manager"],
+      "skills": ["agentic/fruit-labs", "web-developer/web-business-website", "web-developer/web-landing-page"],
+      "match": ["^seo", "freelanc"]
+    },
+    {
+      "id": "web-agency",
+      "name": "Web agency",
+      "blurb": "Design, build, ship and run client websites and web apps.",
+      "color": "grape",
+      "domains": ["web-developer", "ui-ux-designer", "devops-and-qa", "data-and-cms", "software-solutions"],
+      "skills": ["agentic/fruit-labs", "business-documents/quotation-proposal-builder"],
+      "match": ["^seo"]
+    },
+    {
+      "id": "3d-video-studio",
+      "name": "3D and video studio",
+      "blurb": "Product films, animation, edits, motion, music, voice and delivery.",
+      "color": "cherry",
+      "domains": ["3d-artist", "motion-and-audio", "video-editor", "voice-ai-elevenlabs"],
+      "skills": ["agentic/fruit-labs"],
+      "match": ["video", "motion", "film"]
+    },
+    {
+      "id": "startup-founder",
+      "name": "Startup founder",
+      "blurb": "Ship the product on web and mobile, set up the business side, and launch.",
+      "color": "grape",
+      "domains": ["web-developer", "mobile-developer", "ui-ux-designer", "devops-and-qa", "business-documents", "social-media-manager", "ai-and-automation", "agentic"],
+      "skills": [],
+      "match": ["^seo", "analy"]
+    },
+    {
+      "id": "teacher",
+      "name": "Teacher",
+      "blurb": "Lessons, courses, training material, slides, explainers and documents.",
+      "color": "tangerine",
+      "domains": ["business-documents"],
+      "skills": ["agentic/fruit-labs", "motion-and-audio/motion-2d-explainer", "motion-and-audio/subtitles-translation", "motion-and-audio/ai-voiceover"],
+      "match": ["teach", "educat", "train", "course", "tutor"]
+    },
+    {
+      "id": "full-library",
+      "name": "Full library",
+      "blurb": "Every skill in every domain.",
+      "color": "cherry",
+      "all": true
+    }
+  ]
+}

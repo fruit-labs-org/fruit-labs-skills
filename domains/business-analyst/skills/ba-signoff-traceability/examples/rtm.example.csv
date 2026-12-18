@@ -1,0 +1,10 @@
+req_id,requirement,priority,source,design_ref,build_ref,test_id,test_status,release
+BR-001,Customers can register with email and password,must,WS-02 notes,DS-AUTH-01,ST-101,TC-001,pass,R1
+BR-001,Customers can register with email and password,must,WS-02 notes,DS-AUTH-01,ST-101,TC-002,pass,R1
+BR-002,Locked account after 5 failed sign-in attempts within 15 minutes,must,Security policy v3,DS-AUTH-02,ST-102,TC-003,fail,R1
+BR-003,Customer can download an invoice as PDF within 3 seconds (p95),should,INT-04 notes,DS-INV-01,ST-110,TC-010,blocked,R1
+BR-004,Admin can export monthly orders to CSV,should,WS-03 notes,DS-RPT-01,ST-120,,,R1
+BR-005,Order confirmation email sent within 2 minutes,must,INT-01 notes,DS-NOT-01,ST-130,TC-020,not run,R1
+BR-006,Loyalty points shown on profile,won't,WS-03 notes,,,,,R1
+BR-007,Support agent can view order history,could,INT-06 notes,,ST-140,TC-030,pass,R1
+,,,,,,TC-099,pass,R1

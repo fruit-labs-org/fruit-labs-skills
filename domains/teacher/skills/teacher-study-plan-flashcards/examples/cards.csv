@@ -1,0 +1,9 @@
+front,back,tags
+What organelle is the site of aerobic respiration?,Mitochondrion,bio::cells
+"What does the cell membrane control?","What enters and leaves the cell (it is partially permeable)",bio::cells
+Why do plant cells have a cell wall?,"Made of cellulose; gives the cell strength and support, stops it bursting when it takes in water",bio::cells
+"Ribosome: function?","Site of protein synthesis",bio::cells
+,orphan back with no front,bio::cells
+What organelle is the site of aerobic respiration?,Mitochondrion (duplicate on purpose),bio::cells
+"Name the ""control centre"" of the cell","Nucleus
+(contains DNA)",bio::cells

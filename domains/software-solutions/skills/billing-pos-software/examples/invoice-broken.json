@@ -1,0 +1,4 @@
+{"number":"INVOICE-NUMBER-TOO-LONG#1","date":"2026-12-18","currency":"MYR",
+"seller":{"name":"S","address":"A"},"buyer":{"name":"B"},
+"lines":[{"description":"Svc","qty":1,"unit_price":10.1,"tax_rate":"8","tax_amount":"0.80"}],
+"totals":{"taxable":"10.10","tax":"0.80","grand_total":"10.90"}}

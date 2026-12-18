@@ -1,0 +1,4 @@
+# Sample values for example.com (fictional; public key generated for testing only)
+spf: v=spf1 include:_spf.esp.example.net include:_spf.workspace.example.org -all
+dmarc: v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@example.com; adkim=r; aspf=r
+dkim: v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwpnRl1NSeROw/I7n6WvNwFpEmpVAVW188qUcF/wblzzMw8XHpwbZtp0/VXOQf4YJWtdJKLTNecIRowWRcE2U7yFaqMIvTEP16lHwmbHqTbrPK1R4fPszpS3QG4dtpRqQUp8/u87rXuGkqj04bbMxg1h76YQMso4mnFRvQu24UlEKD4CP12vjYBp/XyWreNH7hUrKbn4b9LxXNxwjVZlV1m3LjCKfXUNwbR3VBd+c4yfpUztgJhZgDcQvu5ozIWAwM0InewBClM+NyktNfSo7NtiCQommcW2/XMAfEJH34Fd1oLHvvpCgPyXBUMdFEf1J9hupWHVMNoP20T9VBEpqJwIDAQAB

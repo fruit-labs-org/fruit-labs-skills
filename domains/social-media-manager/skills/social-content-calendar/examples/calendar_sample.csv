@@ -1,0 +1,5 @@
+date,weekday,time_local,platform,format,spec,pillar,hook,asset_needed,source_asset,owner,status,caption_ref,link,notes
+2027-01-05,Tue,18:30 IST,instagram,reel,9:16 1080x1920 <=30s,showcase,"40 hours of work, 8 seconds of film",cut from hero film shots 3-5,hero_film_master.mov,editor,approved,cap_0105,,soft music; titles right; thin font
+2027-01-07,Thu,12:00 IST,instagram,carousel,4:5 1080x1350 x6,process,How the light was built in 6 slides,6 stills + 1 cover,render stills folder,designer,edited,cap_0107,,
+2027-01-09,Sat,10:00 IST,youtube,short,9:16 1080x1920 <=60s,showcase,Watch the drop at 0:04,vertical reframe of hero film,hero_film_master.mov,editor,scripted,cap_0109,,
+2027-01-12,Tue,09:00 IST,linkedin,text-post,<=3000 chars + 16:9 video,proof,What the client measured after launch,1 paragraph + film link,hero_film_master.mov,manager,idea,cap_0112,<link>,needs client OK for numbers

@@ -1,0 +1,7 @@
+Example Studio site map for AI
+
+# Example Studio
+# Another title
+## Pages
+- Desks: https://www.example.com/desks/
+* [Care](https://www.example.com/care/)

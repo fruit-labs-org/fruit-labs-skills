@@ -1,0 +1,6 @@
+# <png (alpha, any size; scaled to SIZE)> <start frame> <end frame> [fade-in seconds] [hold]
+# Frames are 1-based at the film fps. Default fades: 0.4 s in, 0.4 s out. "hold" = no fade-out (end card).
+titles/t01_name.png      730  850
+titles/t02_feature.png   872  944
+titles/t03_feature.png  1180 1420
+titles/end_card.png     3070 3240 0.6 hold

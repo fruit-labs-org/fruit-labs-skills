@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: book a repair (mid-fi)</title>
+<!--
+  Single-file clickable prototype. No build, no dependencies.
+  Run:  python3 -m http.server 8080  then open http://localhost:8080/clickable-prototype.html
+  Screens are <section data-screen="id">; links use href="#id". Replace copy with the
+  client's real copy and real font before showing anyone (no lorem ipsum).
+-->
+<style>
+  :root { --bg:#ffffff; --surface:#f8fafc; --text:#0f172a; --muted:#475569; --line:#64748b;
+          --primary:#2563eb; --on-primary:#ffffff; --danger:#b91c1c; --focus:#2563eb;
+          font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#020617; --surface:#0f172a; --text:#f8fafc; --muted:#94a3b8; --line:#64748b;
+            --primary:#60a5fa; --on-primary:#020617; --danger:#f87171; --focus:#60a5fa; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { position:sticky; top:0; background:var(--surface); border-bottom:1px solid var(--line); padding:12px 20px; }
+  html { scroll-padding-top: 64px; } /* keeps focused items clear of the sticky header (WCAG 2.4.11) */
+  main { max-width:560px; margin:0 auto; padding:24px 20px 64px; }
+  section[data-screen] { display:none; }
+  section[data-screen].active { display:block; }
+  h1 { font-size:1.75rem; line-height:1.2; margin:0 0 8px; }
+  p.lead { color:var(--muted); margin:0 0 24px; }
+  label { display:block; font-weight:600; margin:16px 0 4px; }
+  input:not([type=radio]), select { width:100%; min-height:40px; padding:8px 12px; font:inherit; color:var(--text);
+                  background:var(--bg); border:1px solid var(--line); border-radius:8px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 20px;
+         border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text);
+         font:inherit; font-weight:600; text-decoration:none; cursor:pointer; margin-top:24px; }
+  .btn.primary { background:var(--primary); color:var(--on-primary); border-color:var(--primary); }
+  :focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+  .option { display:flex; align-items:center; gap:12px; min-height:44px; font-weight:500; margin:8px 0; cursor:pointer; }
+  .option input { width:20px; height:20px; margin:0; accent-color:var(--primary); }
+  .error { color:var(--danger); margin:4px 0 0; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
+  .spinner { width:18px; height:18px; border-radius:50%; border:2px solid currentColor; border-top-color:transparent;
+             animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .proto-note { font-size:.875rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><strong>Repair Desk</strong> <span class="proto-note">· prototype, not live</span></header>
+<main>
+  <section data-screen="home" aria-labelledby="h-home">
+    <h1 id="h-home" tabindex="-1">Phone repair, booked in two minutes</h1>
+    <p class="lead">Pick a time, drop your phone off, collect it the same day.</p>
+    <a class="btn primary" href="#details">Book a repair</a>
+  </section>
+
+  <section data-screen="details" aria-labelledby="h-details">
+    <h1 id="h-details" tabindex="-1">What needs fixing?</h1>
+    <form id="details-form" novalidate>
+      <label for="model">Phone model</label>
+      <input id="model" name="model" autocomplete="off" aria-describedby="model-err" required>
+      <p id="model-err" class="error" hidden>Enter your phone model, for example "Pixel 8".</p>
+      <label for="issue">Problem</label>
+      <select id="issue" name="issue">
+        <option>Cracked screen</option><option>Battery drains fast</option><option>Won't charge</option>
+      </select>
+      <button class="btn primary" type="submit">Continue</button>
+    </form>
+    <a class="btn" href="#home">Back</a>
+  </section>
+
+  <section data-screen="time" aria-labelledby="h-time">
+    <h1 id="h-time" tabindex="-1">Choose a drop-off time</h1>
+    <div role="radiogroup" aria-labelledby="h-time">
+      <label class="option"><input type="radio" name="slot" value="Today 14:00" checked> Today, 14:00</label>
+      <label class="option"><input type="radio" name="slot" value="Today 16:30"> Today, 16:30</label>
+      <label class="option"><input type="radio" name="slot" value="Tomorrow 09:00"> Tomorrow, 09:00</label>
+    </div>
+    <button class="btn primary" id="confirm" type="button">Confirm booking</button>
+    <div role="status" id="status"></div>
+    <a class="btn" href="#details">Back</a>
+  </section>
+
+  <section data-screen="done" aria-labelledby="h-done">
+    <h1 id="h-done" tabindex="-1">You're booked</h1>
+    <div class="card" id="summary"></div>
+    <a class="btn" href="#home">Start again</a>
+  </section>
+</main>
+<script>
+  const state = { model: '', issue: '', slot: '' };
+  function show(id, moveFocus) {
+    const target = document.querySelector('[data-screen="' + id + '"]') || document.querySelector('[data-screen="home"]');
+    document.querySelectorAll('[data-screen]').forEach(s => s.classList.toggle('active', s === target));
+    const h = target.querySelector('h1');
+    if (h && moveFocus) h.focus();        // move focus to the new screen's heading (not on first load)
+    document.title = (h ? h.textContent : 'Prototype') + ' · prototype';
+    if (target.dataset.screen === 'done') {
+      document.getElementById('summary').textContent =
+        state.model + ' · ' + state.issue + ' · drop-off ' + state.slot;
+    }
+    console.log('[proto] screen_view', target.dataset.screen); // stand-in for analytics in tests
+  }
+  window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
+  document.getElementById('details-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const model = document.getElementById('model');
+    const err = document.getElementById('model-err');
+    const ok = model.value.trim().length > 0;
+    err.hidden = ok;
+    model.setAttribute('aria-invalid', String(!ok));
+    if (!ok) { model.focus(); return; }
+    state.model = model.value.trim();
+    state.issue = document.getElementById('issue').value;
+    location.hash = 'time';
+  });
+  document.getElementById('confirm').addEventListener('click', () => {
+    const btn = document.getElementById('confirm');
+    const status = document.getElementById('status');
+    if (btn.getAttribute('aria-disabled') === 'true') return; // ignore double clicks while busy
+    state.slot = document.querySelector('input[name="slot"]:checked').value;
+    btn.setAttribute('aria-disabled', 'true');
+    // house convention: spinner only after 300 ms; fake 900 ms request
+    const t = setTimeout(() => {
+      status.innerHTML = '<span class="spinner" aria-hidden="true"></span><span class="vh">Confirming booking</span>';
+    }, 300);
+    setTimeout(() => { clearTimeout(t); status.textContent = ''; btn.removeAttribute('aria-disabled'); location.hash = 'done'; }, 900);
+  });
+  show(location.hash.slice(1) || 'home');
+</script>
+</body>
+</html>

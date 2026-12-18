@@ -1,0 +1,25 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  zips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build one zip per domain and one for everything
+        run: |
+          mkdir -p out
+          for d in domains/*/; do
+            n=$(basename "$d")
+            (cd "$d/skills" && zip -qr "$GITHUB_WORKSPACE/out/$n.zip" . -x '*/__pycache__/*')
+          done
+          mkdir -p all && for d in domains/*/skills/*/; do cp -R "$d" all/; done
+          (cd all && zip -qr "$GITHUB_WORKSPACE/out/all.zip" .)
+          (cd out && sha256sum *.zip > SHA256SUMS.txt)
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true

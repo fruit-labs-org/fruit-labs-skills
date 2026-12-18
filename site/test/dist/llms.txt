@@ -1,0 +1,33 @@
+# Fruit Labs Skills
+
+> Expert skills for AI agents in every field, learned from real-time work: 4 skills in 4 domains. Each skill is a SKILL.md (Agent Skills format) with intake questions, output levels (quick, standard, detailed, expert), a workflow, a quality bar and a verify step. MIT licensed.
+
+Install any skill: https://skills.fruitlabs.online/install/ . Catalog with versions and sha256: https://skills.fruitlabs.online/skills.json . To use a skill in chat, read its SKILL.md link below and follow it.
+
+## Demo Broken
+
+- [bad-frontmatter](https://skills.fruitlabs.online/raw/demo-broken/bad-frontmatter/SKILL.md): 
+
+## Vendor tools (demo)
+
+Third-party fixture skills. See NOTICE.md.
+
+- [demo-vendor-tool](https://skills.fruitlabs.online/raw/demo-thirdparty/demo-vendor-tool/SKILL.md): Use the vendor tool. Fixture for third-party detection by author. (third-party)
+
+## Writing (demo)
+
+Fixture domain for the site build. Copy, edits and tone of voice.
+
+- [demo-copywriting](https://skills.fruitlabs.online/raw/demo-writing/demo-copywriting/SKILL.md): Write conversion copy for landing pages, ads and emails. Use when the user asks for "copy", "a headline", "sales email" or "rewrite this to sell". Fixture skill for the site build. (proven)
+- [demo-edge-cases](https://skills.fruitlabs.online/raw/demo-writing/demo-edge-cases/SKILL.md): Markdown torture test with a folded description over three lines. Use when testing the renderer. (starter)
+
+## Optional
+
+- [All skills in one file](https://skills.fruitlabs.online/llms-full.txt): every SKILL.md, concatenated
+- [What skills are, and how they make an AI powerful](https://skills.fruitlabs.online/guides/what-are-skills/): A skill is a folder of expert instructions an AI agent loads only when your task needs it.
+- [Installing skills (global vs project)](https://skills.fruitlabs.online/guides/installing/): Where each agent looks for skills, and when to install for your whole account or for one repository.
+- [Output levels and intake](https://skills.fruitlabs.online/guides/output-levels-and-intake/): Every skill asks only the questions that change the result, then delivers at the depth you choose.
+- [How skills save tokens](https://skills.fruitlabs.online/guides/how-skills-save-tokens/): Progressive loading means the agent reads only what the current step needs.
+- [Writing your own skill](https://skills.fruitlabs.online/guides/writing-your-own-skill/): Turn a method you trust into a skill any agent can follow.
+- [Running many projects with agents](https://skills.fruitlabs.online/guides/running-many-projects/): Keep every project resumable by any agent, on any account, at any time.
+- [Changelog](https://skills.fruitlabs.online/changelog/)

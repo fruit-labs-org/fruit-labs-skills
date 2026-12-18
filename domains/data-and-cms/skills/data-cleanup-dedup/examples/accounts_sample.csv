@@ -1,0 +1,10 @@
+id,name,street,postcode,phone,website
+A1,Northwind Supplies Ltd,12 Harbour Road,10001,+00 555 0100 001,https://www.northwind.example.com
+A2,Northwind Supplies Limited,12 Harbour Rd.,10001,555-0100-001,northwind.example.com
+A3,NORTHWIND SUPPLY,12 Harbour Road,10001,,
+A4,Blue Fjord Trading Co,7 Mill Lane,20220,555 0200 777,bluefjord.example.org
+A5,Blue Fjord Trading Company,7 Mill Ln,20220,5550200777,http://bluefjord.example.org/
+A6,Café Orchard & Sons,3 Station Street,30330,555 0300 333,orchard.example.net
+A7,Cafe Orchard and Sons,3 Station St,30330,,orchard.example.net
+A8,Northwind Logistics,88 Dock Road,10001,555 0100 999,logistics.example.com
+A9,Granite Peak Tools,1 Quarry Way,40440,555 0400 444,granitepeak.example.com

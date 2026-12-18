@@ -1,0 +1,13 @@
+id,task,optimistic,likely,pessimistic,unit
+T01,Discovery workshops and requirement log,3,5,9,days
+T02,BRD draft and review cycle,4,6,12,days
+T03,Data model and API contract,3,5,10,days
+T04,Customer sign-up flow (UI + API),6,9,16,days
+T05,Payment provider integration,5,8,20,days
+T06,Admin reporting screens,4,6,11,days
+T07,Email and notification templates,2,3,6,days
+T08,Role-based access control,3,5,9,days
+T09,Data migration from legacy spreadsheet,4,7,18,days
+T10,Test automation for critical paths,5,7,12,days
+T11,User acceptance testing support,3,5,10,days
+T12,"Release, hypercare and handover",2,4,8,days

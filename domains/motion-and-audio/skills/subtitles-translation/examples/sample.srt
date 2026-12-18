@@ -1,0 +1,16 @@
+1
+00:00:01,000 --> 00:00:03,200
+Built for the quiet hours.
+
+2
+00:00:03,280 --> 00:00:06,000
+Every detail shaped by hand,
+every surface finished twice.
+
+3
+00:00:06,500 --> 00:00:06,900
+Now.
+
+4
+00:00:07,000 --> 00:00:15,500
+This line stays on screen far too long and is also much too long for one line.

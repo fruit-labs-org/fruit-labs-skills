@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Time-driven kinetic title: every visual is computed from ?t=<seconds>, so frames render deterministically.
+     Render: scripts/render_frames.sh examples/kinetic_title.html out 3 30 -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: #0b0f17; }
+  .t { position: absolute; right: 6vw; text-align: right; color: #fff;
+       font-family: -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; }
+  #h { top: 38vh; font-weight: 200; font-size: 6vw; letter-spacing: .05vw; }
+  #s { top: 52vh; font-weight: 300; font-size: 1.8vw; letter-spacing: .4vw; opacity: 0; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="t" id="h">Simple.</div>
+  <div class="t" id="s">One idea per frame</div>
+<script>
+  const t = parseFloat(new URLSearchParams(location.search).get('t') || '0');
+  const clamp = x => Math.min(Math.max(x, 0), 1);
+  const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);          // soft landing
+  function enter(el, start, dur, dx) {                          // fade + slide in from the right
+    const p = easeOut((t - start) / dur);
+    el.style.opacity = p;
+    el.style.transform = `translateX(${(1 - p) * dx}px)`;
+  }
+  function exit(el, start, dur) {                               // fade out (ease-in)
+    const p = clamp((t - start) / dur);
+    if (p > 0) el.style.opacity = Math.min(parseFloat(el.style.opacity || 1), 1 - p * p);
+  }
+  const h = document.getElementById('h'), s = document.getElementById('s');
+  enter(h, 0.2, 0.6, 40);     // headline: 0.2 s delay, 0.6 s ease-out
+  enter(s, 0.5, 0.6, 30);     // subline staggered by 0.3 s
+  exit(h, 2.4, 0.4); exit(s, 2.4, 0.4);   // 0.4 s fade out, like the film titles
+</script>
+</body>
+</html>

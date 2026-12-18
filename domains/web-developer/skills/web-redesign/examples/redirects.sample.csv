@@ -1,0 +1,11 @@
+old_url,new_url
+/about-us.html,/about
+/services/web-design.html,/services/websites
+/blog/2019/05/hello-world,/blog/hello-world
+/blog/hello-world-old,/blog/2019/05/hello-world
+/contact.php,/contact
+/contact.php,/contact-us
+/team,/team
+/a,/b
+/b,/a
+/old-promo,

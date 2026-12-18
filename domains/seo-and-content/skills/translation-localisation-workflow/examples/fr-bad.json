@@ -1,0 +1,10 @@
+{
+  "nav": {"home": "Accueil", "pricing": "Plans", "signIn": ""},
+  "cart": {
+    "items": "{n, plural, one {# article} other {# articles}}",
+    "greeting": "Bonjour, {nom} !",
+    "save": "Enregistrer les modifications maintenant"
+  },
+  "brand": "Example Studio",
+  "old": {"promo": "Soldes"}
+}

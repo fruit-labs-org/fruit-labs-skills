@@ -1,0 +1,17 @@
+task,optimistic,likely,pessimistic,phase,moscow
+Discovery workshop and requirements sign-off,6,8,14,1-discovery,M
+UX wireframes (8 screens),12,18,30,2-design,M
+Visual design and design tokens,10,16,28,2-design,S
+Project setup CI and environments,4,6,12,3-build,M
+Auth and user accounts,10,16,30,3-build,M
+Booking flow (create edit cancel),20,32,56,3-build,M
+Admin dashboard,14,22,40,3-build,S
+Email notifications,4,8,16,3-build,S
+Payments integration,12,20,40,3-build,C
+Reporting export CSV,4,6,12,3-build,C
+Multi-language support,10,16,30,3-build,W
+Accessibility pass WCAG 2.2 AA,6,10,18,4-quality,M
+Automated tests and QA cycle,12,18,30,4-quality,M
+Client UAT and fixes,8,14,28,4-quality,M
+Deployment and handover docs,4,6,10,5-launch,M
+Project management and meetings,10,14,20,0-pm,M

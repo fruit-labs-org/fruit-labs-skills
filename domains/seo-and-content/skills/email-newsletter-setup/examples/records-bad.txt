@@ -1,0 +1,5 @@
+# Common mistakes: two SPF records, +all, too many lookups, pct, http rua, 1024-bit key
+spf: v=spf1 include:a.example.net include:b.example.net include:c.example.net include:d.example.net include:e.example.net include:f.example.net a mx include:g.example.net include:h.example.net include:i.example.net ptr +all
+spf: v=spf1 include:_spf.esp.example.net ~all
+dmarc: v=DMARC1; p=reject; pct=50; rua=https://reports.example.com
+dkim: v=DKIM1; k=rsa; t=y; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCmsPvS1Uo2FPYVBVJDx2ydcpeLAy3+jKdxrlxNB0zJyMsU7TBmpOd8WGmr1yJv3fVZCmO+wK2MGzdh+b4VxV3AEMM3GQkEhtZWMgMTG1jZdJFBAyGArnbsWWbhB1TJYndCWzGwh8/b109rs+sqcJe+CBWYSaAGSSVMpPaVxXNcpwIDAQAB

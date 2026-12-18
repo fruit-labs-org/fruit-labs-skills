@@ -1,0 +1,10 @@
+{
+  "nav": {"home": "Home", "pricing": "Plans", "signIn": "Sign in"},
+  "cart": {
+    "items": "{count, plural, one {# item} other {# items}}",
+    "greeting": "Hello, {name}!",
+    "save": "Save",
+    "legal": "By continuing you agree to the <a>Terms</a>."
+  },
+  "brand": "Example Studio"
+}

@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "fruit-labs-skills",
+  "owner": {
+    "name": "Fruit Labs",
+    "url": "https://fruitlabs.online"
+  },
+  "description": "Senior-expert skills for every field, learned from real-time work. Works with any AI agent.",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "name": "all",
+      "source": "./",
+      "description": "Every Fruit Labs skill in every domain, in one install.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "all",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false,
+      "skills": [
+        "./domains/3d-artist/skills",
+        "./domains/agentic/skills",
+        "./domains/ai-and-automation/skills",
+        "./domains/business-analyst/skills",
+        "./domains/business-documents/skills",
+        "./domains/circuit-designer/skills",
+        "./domains/data-and-cms/skills",
+        "./domains/desktop-developer/skills",
+        "./domains/devops-and-qa/skills",
+        "./domains/game-developer/skills",
+        "./domains/graphic-designer/skills",
+        "./domains/mobile-developer/skills",
+        "./domains/motion-and-audio/skills",
+        "./domains/seo-and-content/skills",
+        "./domains/social-media-manager/skills",
+        "./domains/software-solutions/skills",
+        "./domains/support-and-ops/skills",
+        "./domains/teacher/skills",
+        "./domains/tester-qa/skills",
+        "./domains/trainer/skills",
+        "./domains/ui-ux-designer/skills",
+        "./domains/video-editor/skills",
+        "./domains/voice-ai-elevenlabs/skills",
+        "./domains/web-developer/skills"
+      ]
+    },
+    {
+      "name": "3d-artist",
+      "source": "./domains/3d-artist",
+      "description": "Skills for 3D work from product models to films: modelling, lighting and materials, animation, physics, rendering on a farm, upscaling, and delivery to print, web and AR.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "3d-artist",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "agentic",
+      "source": "./domains/agentic",
+      "description": "The method for running AI agents at scale: plan work into contracts, run narrow agents in parallel behind review gates, keep project memory so any agent resumes cold, and operate safely.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "agentic",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "ai-and-automation",
+      "source": "./domains/ai-and-automation",
+      "description": "Skills for putting AI and automation to work in a business: chatbots, automated workflows, small internal tools, payments, team training and production-grade LLM engineering.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "ai-and-automation",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "business-analyst",
+      "source": "./domains/business-analyst",
+      "description": "From the first stakeholder interview to signed-off, traceable requirements: elicitation, stories, specifications, process maps, options, estimates, risk and change control.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "business-analyst",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "business-documents",
+      "source": "./domains/business-documents",
+      "description": "These skills cover the documents that win money, work and jobs: research, decks, plans, proposals, quotes, CVs and client messages.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "business-documents",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "circuit-designer",
+      "source": "./domains/circuit-designer",
+      "description": "Electronics design in KiCad 10 from requirements to a tested board: schematic and BOM, 2-layer layout with IPC-2221 sizing, fab/assembly outputs, simulation and bring-up.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "circuit-designer",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "data-and-cms",
+      "source": "./domains/data-and-cms",
+      "description": "Moving, cleaning, structuring and reporting on business data: from spreadsheets and old websites into CMSs and SQL databases, and back out as dashboards people trust.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "data-and-cms",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "desktop-developer",
+      "source": "./domains/desktop-developer",
+      "description": "Ship desktop apps that install cleanly, open without security warnings, work offline and update themselves, on Windows, macOS and Linux.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "desktop-developer",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "devops-and-qa",
+      "source": "./domains/devops-and-qa",
+      "description": "Ship, host, watch and fix software without drama: fast and secure sites, repeatable deploys, pipelines you can trust, monitoring that pages on real pain, and debugging that ends at the root cause. Every skill demands proof on the real artif",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "devops-and-qa",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "game-developer",
+      "source": "./domains/game-developer",
+      "description": "Design, build and ship original games for the web, phones, PCs and all five major desktop/mobile platforms, with store rules, controller support and playtesting done properly.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "game-developer",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "graphic-designer",
+      "source": "./domains/graphic-designer",
+      "description": "Skills for print and digital graphics: logos, brand kits, posters, banners, cards, brochures, packaging, catalogues and product photos.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "graphic-designer",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "mobile-developer",
+      "source": "./domains/mobile-developer",
+      "description": "Native Android and iOS apps, cross-platform apps with push and an admin panel, and getting them through Google Play and App Store review.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "mobile-developer",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "motion-and-audio",
+      "source": "./domains/motion-and-audio",
+      "description": "Motion graphics, logo animation, thumbnails, voiceover, subtitles, podcast audio and film sound design.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "motion-and-audio",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "seo-and-content",
+      "source": "./domains/seo-and-content",
+      "description": "Getting a site found and understood by search engines, AI assistants and people: audits, retainers, copy, articles, newsletters, localisation and AI-search visibility.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "seo-and-content",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "social-media-manager",
+      "source": "./domains/social-media-manager",
+      "description": "Plan, write, post, advertise and report on social media the way a senior manager does it: calm creative, exact copy, proof at every step.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "social-media-manager",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "software-solutions",
+      "source": "./domains/software-solutions",
+      "description": "Packaged software that small and mid-size businesses commission: plugins, browser extensions, chat bots, learning platforms, billing/POS and connected devices.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "software-solutions",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "support-and-ops",
+      "source": "./domains/support-and-ops",
+      "description": "Keeping clients' domains, email, sites and apps running, and keeping your own machines fast and safe.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "support-and-ops",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "teacher",
+      "source": "./domains/teacher",
+      "description": "Skills for teachers, tutors, trainers and self-learners: plan lessons backwards from outcomes, explain anything at the right level, build valid tests, grade consistently with rubrics, and study with retrieval and spacing.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "teacher",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "tester-qa",
+      "source": "./domains/tester-qa",
+      "description": "Planning, designing, running and reporting tests, for code and for non-code deliverables.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "tester-qa",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "trainer",
+      "source": "./domains/trainer",
+      "description": "Consulting and training work for a small software/creative studio: client consultations, project planning with honest estimates, 1-to-1 coaching, skills courses and corporate workshops, including safe generative-AI training.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "trainer",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "ui-ux-designer",
+      "source": "./domains/ui-ux-designer",
+      "description": "Research, flows, prototypes, design systems, landing pages and audits, done to WCAG 2.2 AA and Core Web Vitals, with proof (tests, screenshots, evidence counts) instead of opinions.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "ui-ux-designer",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "video-editor",
+      "source": "./domains/video-editor",
+      "description": "Editing, finishing and delivery for films, promos and vertical short-form video, from raw footage to mastered files.",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "video-editor",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "voice-ai-elevenlabs",
+      "source": "./domains/voice-ai-elevenlabs",
+      "description": "These are official ElevenLabs agent skills for speech, voice, music and sound effects. They're bundled unchanged except that each skill name is prefixed with elevenlabs-, so names stay unique across the library.",
+      "version": "1.0.0",
+      "category": "third-party",
+      "tags": [
+        "voice-ai-elevenlabs",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    },
+    {
+      "name": "web-developer",
+      "source": "./domains/web-developer",
+      "description": "Websites and web applications from a one-page launch site to custom apps, stores and APIs, built mobile-first, accessible (WCAG 2.2 AA), fast (Core Web Vitals) and secure (OWASP).",
+      "version": "1.0.0",
+      "category": "skills",
+      "tags": [
+        "web-developer",
+        "skills",
+        "fruit-labs"
+      ],
+      "strict": false
+    }
+  ]
+}

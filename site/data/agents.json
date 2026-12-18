@@ -1,0 +1,92 @@
+{
+  "checked": "2026-12-18",
+  "note": "Where each agent discovers Agent Skills (folders with SKILL.md). Checked on each vendor's own docs on the date above. 'status' is verified, caveat or generic. Paths with ~ are in the user's home folder; project paths are relative to the repository root.",
+  "agents": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "global": "~/.claude/skills",
+      "project": ".claude/skills",
+      "alsoReads": [
+        ".claude/skills in parent folders up to the repo root, and in nested folders when Claude works there",
+        "Plugin skills (installed with /plugin)"
+      ],
+      "notes": "Claude Code does not document ~/.agents/skills or .agents/skills.",
+      "after": "start a new Claude Code session. Skills load on their own when a task matches; you can also call one with /<skill-name>.",
+      "status": "verified",
+      "sources": ["https://code.claude.com/docs/en/skills"]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "global": "~/.agents/skills",
+      "project": ".agents/skills",
+      "alsoReads": [
+        ".agents/skills in every folder from the current folder up to the repo root",
+        "/etc/codex/skills (admin)"
+      ],
+      "notes": "Current Codex docs list only the .agents/skills folders. ~/.codex/skills is no longer documented.",
+      "after": "restart Codex so it rescans the skills folders, then ask for a task the skill covers (or mention the skill by name).",
+      "status": "verified",
+      "sources": ["https://developers.openai.com/codex/skills", "https://learn.chatgpt.com/docs/build-skills"]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "global": "~/.cursor/skills",
+      "project": ".cursor/skills",
+      "alsoReads": [
+        "~/.agents/skills and .agents/skills",
+        "Compatibility: ~/.claude/skills, .claude/skills, ~/.codex/skills, .codex/skills"
+      ],
+      "notes": "cursor.com/docs/context/skills now redirects to a page on docs.grok.com that lists these folders. The paths are on that page, but it describes the product under another name, so check Cursor's settings if a skill does not appear.",
+      "after": "reload the Cursor window, then ask for a task the skill covers in Agent chat.",
+      "status": "caveat",
+      "sources": ["https://cursor.com/docs/context/skills", "https://docs.grok.com/build/agents-window/skills"]
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "global": "~/.gemini/skills",
+      "project": ".gemini/skills",
+      "alsoReads": ["~/.agents/skills and .agents/skills (aliases; in the same tier .agents/skills wins)", "Extension skills"],
+      "notes": "Turn single skills on or off with /skills enable|disable <name>.",
+      "after": "restart Gemini CLI and run /skills to check they are listed.",
+      "status": "verified",
+      "sources": ["https://geminicli.com/docs/cli/skills/"]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "global": "~/.config/opencode/skills",
+      "project": ".opencode/skills",
+      "alsoReads": ["~/.claude/skills and .claude/skills", "~/.agents/skills and .agents/skills"],
+      "notes": "Project skills are found from the current folder up to the filesystem root. Permissions can allow, ask or deny the skill tool.",
+      "after": "restart OpenCode, then ask for a task the skill covers.",
+      "status": "verified",
+      "sources": ["https://opencode.ai/docs/skills/"]
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "global": "~/.copilot/skills",
+      "project": ".github/skills",
+      "alsoReads": ["~/.agents/skills (personal)", ".claude/skills and .agents/skills (project)"],
+      "notes": "Supported folders depend on the Copilot surface (CLI, cloud agent, VS Code, JetBrains, Visual Studio). ~/.claude/skills is not listed as a personal folder.",
+      "after": "restart Copilot CLI or reload your editor, then ask Copilot (agent mode) for a task the skill covers.",
+      "status": "verified",
+      "sources": ["https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"]
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "global": "~/.agents/skills",
+      "project": ".agents/skills",
+      "alsoReads": [],
+      "notes": "Shared folder read by Codex, Gemini CLI, OpenCode, GitHub Copilot and Cursor (not Claude Code). If your agent documents its own skills folder, use that instead. Agents without skill support can still read a SKILL.md you paste or link in chat.",
+      "after": "restart your agent. If it has no skill support, tell it: \"Read <skills folder>/<skill-name>/SKILL.md and follow it for my task.\"",
+      "status": "generic",
+      "sources": ["https://agentskills.io/specification"]
+    }
+  ]
+}

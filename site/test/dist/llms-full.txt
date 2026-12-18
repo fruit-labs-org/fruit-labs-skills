@@ -1,0 +1,130 @@
+# Fruit Labs Skills: full text
+
+> Every SKILL.md in the library (4 skills). Reference files are not included; each skill links to them under https://skills.fruitlabs.online/raw/<domain>/<skill>/references/.
+
+---
+
+# demo-broken/bad-frontmatter
+
+Source: https://skills.fruitlabs.online/raw/demo-broken/bad-frontmatter/SKILL.md
+
+---
+name: bad-frontmatter
+description: [unclosed
+  : weird
+---
+
+# Bad frontmatter
+
+---
+
+# demo-thirdparty/demo-vendor-tool
+
+Source: https://skills.fruitlabs.online/raw/demo-thirdparty/demo-vendor-tool/SKILL.md
+
+---
+name: demo-vendor-tool
+description: Use the vendor tool. Fixture for third-party detection by author.
+license: MIT
+metadata:
+  author: Example Vendor
+  version: "2.0"
+---
+
+# Vendor tool
+
+Body.
+
+---
+
+# demo-writing/demo-copywriting
+
+Source: https://skills.fruitlabs.online/raw/demo-writing/demo-copywriting/SKILL.md
+
+---
+name: demo-copywriting
+description: Write conversion copy for landing pages, ads and emails. Use when the user asks for "copy", "a headline", "sales email" or "rewrite this to sell". Fixture skill for the site build.
+license: MIT
+metadata:
+  author: Fruit Labs
+  domain: demo-writing
+  level: proven
+  version: 1.2.0
+  last_verified: 2026-12-18
+---
+
+# Copywriting
+
+You get copy that is clear, specific and tested against the brief.
+
+## Intake
+1. Who is the reader? **Default:** a busy buyer.
+2. What one action should they take? **Default:** book a call.
+
+## Output levels
+- `quick`: 3 headlines.
+- `standard`: a full page.
+
+## Workflow
+1. Read `references/sources.md` and [the deep guide](references/sub/deep.md#deep-section).
+2. Run `scripts/count.sh` on the draft.
+3. Compare with [an example](examples/a.md).
+
+## References
+- `references/sources.md`: where the rules come from.
+
+---
+
+# demo-writing/demo-edge-cases
+
+Source: https://skills.fruitlabs.online/raw/demo-writing/demo-edge-cases/SKILL.md
+
+---
+name: demo-edge-cases
+description: >
+  Markdown torture test with a folded description
+  over three lines. Use when testing the renderer.
+metadata: {"vendor": {"flag": true}}
+---
+
+# Edge cases & <script>alert(1)</script>
+
+Paragraph with **bold**, *italic*, _under_score_ words like snake_case_name, ~~gone~~, `code <b>`, a [bad link](javascript:alert(1)), and a bare URL https://example.com/path.
+Line two of the same paragraph.
+
+Setext heading
+--------------
+
+## Duplicate
+## Duplicate
+
+> Quote with a list:
+> - one
+> - two
+
+- [ ] task open
+- [x] task done
+- item with nested list
+  - nested a
+  - nested b
+    1. deep one
+    2. deep two
+
+3. ordered starting at three
+4. four
+
+| Pipe | In code |
+|:-----|-------:|
+| `a \| b` | right |
+
+<div onclick="evil()">raw html must be escaped</div>
+
+![image](https://example.com/x.png "title")
+
+Link outside the skill: [repo readme](../../../../README.md).
+
+```js
+const x = "<not a tag>";
+```
+
+***

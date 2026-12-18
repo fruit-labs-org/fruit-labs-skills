@@ -1,0 +1,28 @@
+%% As-is: purchase order approval (generic example)
+%% Lanes = top-level subgraphs. Pain points are tagged PP-n and styled red.
+flowchart LR
+    subgraph REQ [Requester]
+        direction TB
+        S((Start)) --> A1[Fill paper PO form]
+        A1 --> A2[Email scan to purchasing]
+        A9[Re-submit corrected form]
+    end
+    subgraph PUR [Purchasing]
+        direction TB
+        B1[Re-key PO into ERP<br/>PP-1 duplicate entry] --> B2{Over approval<br/>limit?}
+        B4[Send PO to supplier]
+    end
+    subgraph MGR [Budget owner]
+        direction TB
+        C1[Approve by email<br/>PP-2 waits 3-5 days] --> C2{Approved?}
+    end
+    A2 --> B1
+    B2 -->|No| B4
+    B2 -->|Yes| C1
+    C2 -->|Yes| B4
+    C2 -->|No, missing info| A9
+    A9 --> A2
+    B4 --> E((Done))
+
+    classDef pain fill:#ffe5e5,stroke:#c00,stroke-width:2px
+    class B1,C1 pain

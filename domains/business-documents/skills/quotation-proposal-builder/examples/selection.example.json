@@ -1,0 +1,39 @@
+{
+  "_note": "EXAMPLE ONLY. Fake numbers. Tax rate here is a placeholder; confirm the real rate with an accountant.",
+  "quote_no": "Q-2026-001",
+  "client": "<client>",
+  "project": "<project name>",
+  "date": "2026-12-18",
+  "items": [
+    {"id": "discovery", "qty": 1},
+    {"id": "brand-logo", "qty": 1},
+    {"id": "web-page", "qty": 5},
+    {"id": "cms-setup", "qty": 1},
+    {"id": "copy-page", "qty": 3, "note": "Home, About, Services"}
+  ],
+  "discount": {"type": "percent", "value": 10, "reason": "bundle"},
+  "tax": {"label": "Tax (GST/VAT/sales tax)", "rate_percent": null},
+  "payment_plan": "milestone-40-30-30",
+  "milestones": [
+    {"when": "Week 1", "name": "Discovery done, scope signed off"},
+    {"when": "Week 2", "name": "Logo and brand basics approved (milestone 1)"},
+    {"when": "Week 4", "name": "Page designs approved"},
+    {"when": "Week 6", "name": "Site built, reviewed, launched"}
+  ],
+  "terms": {
+    "validity_days": 30,
+    "revision_rounds_included": 2,
+    "extra_round_price": "<price> (EXAMPLE: 150)",
+    "bugfix_days": 30,
+    "feedback_days": 3,
+    "extra": ["Hosting, domain and third-party licence fees are paid by the client directly."]
+  },
+  "assumptions": [
+    "Client supplies images and approves copy within the feedback window.",
+    "One point of contact gives consolidated feedback."
+  ],
+  "exclusions": [
+    "Photography, paid stock assets, ads management.",
+    "Pages or features not listed above."
+  ]
+}

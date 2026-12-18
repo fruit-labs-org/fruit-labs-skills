@@ -1,0 +1,13 @@
+{
+  "_note": "EXAMPLE ONLY. Prices are fake round numbers for testing the script. Replace with your own catalogue.",
+  "provider": "<your-business>",
+  "currency_label": "<CUR>",
+  "items": [
+    {"id": "discovery", "name": "Discovery workshop", "description": "Goals, audience, scope sign-off", "unit": "session", "unit_price": 1000},
+    {"id": "brand-logo", "name": "Logo and brand basics", "description": "Logo, colours, type, 1-page guide", "unit": "package", "unit_price": 3000},
+    {"id": "web-page", "name": "Website page", "description": "Designed and built responsive page", "unit": "page", "unit_price": 500},
+    {"id": "cms-setup", "name": "CMS setup", "description": "Editable content for listed pages", "unit": "package", "unit_price": 1500},
+    {"id": "copy-page", "name": "Copywriting", "description": "Copy for one page", "unit": "page", "unit_price": 200},
+    {"id": "support-month", "name": "Care plan", "description": "Updates, backups, small edits", "unit": "month", "unit_price": 300}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "skill": "mcp-integration",
+  "note": "Run each prompt in a fresh session with the full skill set installed. Record whether the skill loaded. Target: >= 8/10 should_trigger hits, <= 1/10 should_not false hits.",
+  "should_trigger": [
+    "Add the GitHub MCP server to Claude Code, read-only please",
+    "connect claude to our notion workspace",
+    "what's the right claude mcp add command for a stdio server with an API key?",
+    "My MCP tools aren't showing up in Cursor",
+    "There are way too many tools loaded, my context is half gone before I start",
+    "Is this community MCP server safe to install?",
+    "set up a postgres connector for codex",
+    "the DNS connector changed records in the wrong account, how do I stop that happening",
+    "how do I keep my token out of .mcp.json when the team shares it",
+    "turn off the connectors I'm not using"
+  ],
+  "should_not_trigger": [
+    "Write a Python function that parses JSON",
+    "Deploy the landing page to production",
+    "Write a skill for invoice generation",
+    "Explain what a REST API is",
+    "Fix the failing unit test in utils.py",
+    "Make a logo for my bakery",
+    "Rotate the leaked Stripe key",
+    "Set up GitHub Actions CI for this repo",
+    "Summarise this PDF",
+    "What model should I use for summarisation?"
+  ]
+}

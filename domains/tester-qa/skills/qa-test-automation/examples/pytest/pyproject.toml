@@ -1,0 +1,9 @@
+# pytest 9 reads native TOML from [tool.pytest] (older pytest: use [tool.pytest.ini_options]).
+[tool.pytest]
+minversion = "9.0"
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+testpaths = ["tests"]
+markers = [
+  "integration: touches a real database or service (deselect with -m 'not integration')",
+  "slow: takes more than a few seconds",
+]

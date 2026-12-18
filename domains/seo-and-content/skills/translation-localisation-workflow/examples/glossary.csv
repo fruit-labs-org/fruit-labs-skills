@@ -1,0 +1,4 @@
+term_id,source_term,part_of_speech,definition,context_example,do_not_translate,de-DE,fr-FR,forbidden_variants,status,notes
+T001,workspace,noun,"A shared area where a team stores projects","Invite people to your workspace",no,Arbeitsbereich,espace de travail,"Workspace (de)",approved,
+T002,Example Studio,proper noun,Product brand name,"Open Example Studio",yes,Example Studio,Example Studio,,approved,Never translate
+T003,sign in,verb,"Authenticate to an account","Sign in to continue",no,anmelden,se connecter,"einloggen (de)",approved,

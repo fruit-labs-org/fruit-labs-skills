@@ -1,0 +1,8 @@
+id,type,statement,rationale,source,priority,status,open_question,related
+BR-001,business,Reduce average leave-approval time from 4 working days to 1 working day within 6 months of go-live,Staff book travel late and complain to HR,INT-01 sponsor,must,confirmed,,SR-003
+SR-001,stakeholder,Line managers can approve or reject a leave request from a phone,Managers travel and approve in batches days later,INT-03 line manager,should,confirmed,,FR-010
+FR-010,solution-functional,The system shall notify the approver within 5 minutes of a leave request being submitted,Notification delay is the main cause of waiting,WS-01 workshop,must,draft,Confirm 5 minutes is acceptable to HR,SR-001
+NFR-001,solution-non-functional,The approval screen shall load in 2 seconds or less for 95% of requests at 200 concurrent users,Users abandon slow screens; peak is Monday 9-10am,INT-02 HR officer,should,draft - confirm number,Confirm peak concurrency with IT,
+TR-001,transition,Open leave balances shall be migrated from the current spreadsheet with a reconciliation report signed by HR,Balances are disputed today,DOC-04 balance sheet,must,confirmed,,
+CON-001,constraint,Leave data shall be stored in the approved region per data-protection policy,Policy requirement,DOC-02 policy,must,confirmed,,
+ASM-001,assumption,Single sign-on is available for all staff by go-live,IT roadmap item,INT-05 IT lead,,open,Confirm date with IT,

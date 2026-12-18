@@ -1,0 +1,7 @@
+Designator,Qty,Comment,Footprint,Manufacturer,MPN,LCSC Part #,Alt_MPN,DNP,Notes
+"C1,C2,C3,C4",4,100n 16V X7R,Capacitor_SMD:C_0402_1005Metric,<manufacturer>,<mpn>,<C-number>,<alt-mpn>,,decoupling one per power pin
+"C5",1,10u 16V X5R,Capacitor_SMD:C_0805_2012Metric,<manufacturer>,<mpn>,<C-number>,<alt-mpn>,,bulk 3V3; check DC-bias curve
+"R1,R2",2,4k7 1%,Resistor_SMD:R_0402_1005Metric,<manufacturer>,<mpn>,<C-number>,<alt-mpn>,,I2C pull-ups
+"U1",1,<regulator>,Package_TO_SOT_SMD:SOT-223-3_TabPin2,<manufacturer>,<mpn>,<C-number>,,,check pinout vs footprint
+"J1",1,USB-C receptacle,<library>:<footprint>,<manufacturer>,<mpn>,<C-number>,,,mechanical: confirm shell tabs
+"R9",1,0R,Resistor_SMD:R_0603_1608Metric,<manufacturer>,<mpn>,<C-number>,,DNP,option link

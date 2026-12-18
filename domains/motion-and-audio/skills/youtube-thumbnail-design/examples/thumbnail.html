@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- 16:9 thumbnail template. Render: scripts/render_html_png.sh examples/thumbnail.html out.png 1920 1080 --preview
+     All sizes use vw so the same file renders at 1280x720, 1920x1080 or 3840x2160. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+  body {
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Inter, Arial, sans-serif;
+    /* Replace with: background: url("hero.jpg") center / cover; */
+    background: radial-gradient(circle at 30% 55%, #2b3a55 0%, #0b0f17 70%);
+    color: #fff;
+  }
+  /* Subject sits left; text lives on the right third, away from the bottom-right timestamp. */
+  .subject {
+    position: absolute; left: 6vw; top: 12vh; width: 42vw; height: 76vh;
+    border-radius: 2vw; background: linear-gradient(160deg, #8fb3ff, #3c5aa8);
+    box-shadow: 0 2vw 6vw rgba(0,0,0,.55);
+  }
+  .text {
+    position: absolute; right: 6vw; top: 18vh; width: 40vw; text-align: right;
+  }
+  .kicker { font-weight: 300; font-size: 2.6vw; letter-spacing: .3vw; opacity: .8; text-transform: uppercase; }
+  .headline {
+    font-weight: 800; font-size: 9vw; line-height: .95; margin-top: 1.5vh;
+    text-shadow: 0 .4vw 1.6vw rgba(0,0,0,.6);
+  }
+  .accent { color: #ffd24a; }
+  /* Keep this zone empty: YouTube draws the duration badge here. */
+  .safe-br { position: absolute; right: 0; bottom: 0; width: 16vw; height: 12vh; }
+</style>
+</head>
+<body>
+  <div class="subject"></div>
+  <div class="text">
+    <div class="kicker">3 words max</div>
+    <div class="headline">BIG <span class="accent">IDEA</span></div>
+  </div>
+  <div class="safe-br"></div>
+</body>
+</html>

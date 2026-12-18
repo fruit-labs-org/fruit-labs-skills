@@ -1,0 +1,11 @@
+*.blend
+*.blend1
+render/*
+!render/.gitkeep
+previews/*
+!previews/.gitkeep
+edit/seq/
+edit/*.mov
+edit/*.mp4
+audio/raw/
+__pycache__/

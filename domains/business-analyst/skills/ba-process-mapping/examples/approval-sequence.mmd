@@ -1,0 +1,22 @@
+%% Sequence: who talks to whom in the to-be approval (generic example)
+sequenceDiagram
+    autonumber
+    actor Req as Requester
+    participant ERP as ERP system
+    actor Mgr as Budget owner
+    participant Sup as Supplier
+    Req->>ERP: Submit PO
+    ERP->>ERP: Validate fields and budget code
+    alt Amount over approval limit
+        ERP->>Mgr: Approval task
+        Note right of Mgr: Reminder after 24 h, escalate after 48 h
+        Mgr-->>ERP: Approve or reject with reason
+    else Within limit
+        ERP->>ERP: Auto-approve
+    end
+    opt Rejected
+        ERP-->>Req: Return with reason
+    end
+    ERP->>Sup: Send PO
+    Sup-->>ERP: Acknowledge
+    ERP-->>Req: Status update

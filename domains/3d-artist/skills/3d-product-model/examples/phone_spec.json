@@ -1,0 +1,19 @@
+{
+  "name": "PRD_Body",
+  "shape": "rounded_box",
+  "width_mm": 71.5,
+  "depth_mm": 8.3,
+  "height_mm": 147.6,
+  "corner_radius_mm": 9,
+  "edge_bevel_mm": 0.8,
+  "detail": "detailed",
+  "material": {"base": [0.03, 0.03, 0.034], "metallic": 0.0, "roughness": 0.3, "coat": 0.6},
+  "parts": [
+    {"name": "PRD_SideButton", "shape": "rounded_box", "width_mm": 1.6, "depth_mm": 2.2, "height_mm": 14,
+     "corner_radius_mm": 0.8, "edge_bevel_mm": 0.15, "at_mm": [36.3, 0, 105],
+     "material": {"base": [0.62, 0.62, 0.64], "metallic": 1.0, "roughness": 0.22}},
+    {"name": "PRD_CameraRing", "shape": "cylinder", "width_mm": 12, "depth_mm": 12, "height_mm": 1.2,
+     "edge_bevel_mm": 0.2, "at_mm": [-20, 4.5, 130], "rot_deg": [90, 0, 0],
+     "material": {"base": [0.7, 0.7, 0.72], "metallic": 1.0, "roughness": 0.15}}
+  ]
+}

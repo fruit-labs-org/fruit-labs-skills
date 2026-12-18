@@ -1,0 +1,10 @@
+{
+  "nav": {"home": "Startseite", "pricing": "Tarife", "signIn": "Anmelden"},
+  "cart": {
+    "items": "{count, plural, one {# Artikel} other {# Artikel}}",
+    "greeting": "Hallo, {name}!",
+    "save": "Speichern",
+    "legal": "Wenn Sie fortfahren, stimmen Sie den <a>Nutzungsbedingungen</a> zu."
+  },
+  "brand": "Example Studio"
+}

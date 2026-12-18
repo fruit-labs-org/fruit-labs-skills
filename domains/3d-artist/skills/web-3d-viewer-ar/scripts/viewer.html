@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Product viewer + AR template using Google's <model-viewer> (pin the version; check npm for the latest).
+     Replace product.glb / product.usdz / poster.webp and the alt text. Serve over HTTPS for AR.
+     Local preview: python3 -m http.server 8000  (AR needs a real HTTPS host and a phone). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product viewer</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; font: 16px system-ui, sans-serif; background: #f4f4f5; color: #111; }
+    model-viewer { width: 100%; height: min(80vh, 720px); background: #f4f4f5; --poster-color: transparent; }
+    .ar-btn { position: absolute; bottom: 16px; right: 16px; padding: 12px 18px; border: 0; border-radius: 999px;
+              background: #111; color: #fff; font-size: 16px; min-height: 44px; }
+    .ar-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <model-viewer
+    src="product.glb"
+    ios-src="product.usdz"
+    poster="poster.webp"
+    alt="3D model of the product. Drag to rotate, pinch to zoom."
+    camera-controls
+    touch-action="pan-y"
+    auto-rotate
+    auto-rotate-delay="3000"
+    interaction-prompt="auto"
+    shadow-intensity="1"
+    shadow-softness="0.8"
+    exposure="1"
+    tone-mapping="neutral"
+    environment-image="neutral"
+    loading="lazy"
+    reveal="auto"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    ar-scale="fixed"
+    ar-placement="floor">
+    <button slot="ar-button" class="ar-btn">View in your space</button>
+  </model-viewer>
+</body>
+</html>

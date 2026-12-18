@@ -1,0 +1,50 @@
+TASKS
+Task                                                Phase  MoSCoW       O       M       P        E      SD
+Discovery workshop and requirements sign-off  1-discovery       M     6.0     8.0    14.0      8.7     1.3
+UX wireframes (8 screens)                        2-design       M    12.0    18.0    30.0     19.0     3.0
+Visual design and design tokens                  2-design       S    10.0    16.0    28.0     17.0     3.0
+Project setup CI and environments                 3-build       M     4.0     6.0    12.0      6.7     1.3
+Auth and user accounts                            3-build       M    10.0    16.0    30.0     17.3     3.3
+Booking flow (create edit cancel)                 3-build       M    20.0    32.0    56.0     34.0     6.0
+Admin dashboard                                   3-build       S    14.0    22.0    40.0     23.7     4.3
+Email notifications                               3-build       S     4.0     8.0    16.0      8.7     2.0
+Payments integration                              3-build       C    12.0    20.0    40.0     22.0     4.7
+Reporting export CSV                              3-build       C     4.0     6.0    12.0      6.7     1.3
+Accessibility pass WCAG 2.2 AA                  4-quality       M     6.0    10.0    18.0     10.7     2.0
+Automated tests and QA cycle                    4-quality       M    12.0    18.0    30.0     19.0     3.0
+Client UAT and fixes                            4-quality       M     8.0    14.0    28.0     15.3     3.3
+Deployment and handover docs                     5-launch       M     4.0     6.0    10.0      6.3     1.0
+Project management and meetings                      0-pm       M    10.0    14.0    20.0     14.3     1.7
+
+BY PHASE
+  1-discovery: 8.7 h expected (SD 1.3, 1 tasks)
+  2-design: 36.0 h expected (SD 4.2, 2 tasks)
+  3-build: 119.0 h expected (SD 9.8, 7 tasks)
+  4-quality: 45.0 h expected (SD 4.9, 3 tasks)
+  5-launch: 6.3 h expected (SD 1.0, 1 tasks)
+  0-pm: 14.3 h expected (SD 1.7, 1 tasks)
+
+BY MOSCOW
+  M: 151.3 h expected (SD 9.4, 10 tasks)
+  S: 49.3 h expected (SD 5.6, 3 tasks)
+  C: 28.7 h expected (SD 4.9, 2 tasks)
+
+TOTALS (hours)
+  Tasks: 15
+  Sum of most-likely (M): 214.0 h  <- the naive estimate
+  Expected (sum of E): 229.3 h
+  Standard deviation: 12.0 h
+  P50: 229.3 h
+  P80: 239.4 h
+  P85: 241.7 h
+  P90: 244.7 h
+  P95: 249.0 h
+
+COMMITMENT AT P80
+  Commit: 239.4 h = expected 229.3 h + contingency 10.1 h (4% of expected)
+  Gap vs naive M estimate: +25.4 h
+  Risk reserve (+10%, for correlated or unlisted risks): 23.9 h
+  Plan total: 263.3 h
+  Cost line: 263.3 h x <rate> (apply the rate outside this tool)
+  Caution: root-sum-of-squares assumes independent tasks, so it understates shared risks (scope creep, slow feedback). Use --reserve-pct for those.
+  Note: fewer than 20 tasks; the normal approximation is rough. Treat P-levels as indicative.

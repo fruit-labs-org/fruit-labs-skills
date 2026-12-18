@@ -1,0 +1,16 @@
+# Example Studio
+
+> Example Studio makes made-to-order oak furniture. This file points AI agents to the clearest pages about our products, ordering and care.
+
+Our lead times and materials change seasonally; product pages are the source of truth.
+
+## Products
+- [Desks](https://www.example.com/desks/index.md): sizes, finishes, drawer options
+- [Shelving](https://www.example.com/shelving/index.md): modular units and wall fixing
+
+## Ordering and care
+- [How ordering works](https://www.example.com/help/ordering.md): steps, lead times, delivery areas
+- [Oak care guide](https://www.example.com/care/oak.md)
+
+## Optional
+- [Company history](https://www.example.com/about/history.md)

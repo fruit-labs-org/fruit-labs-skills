@@ -1,0 +1,16 @@
+Board:           sensor-node rev B  (date 2026-12-18)
+Layers:          2
+Material:        FR-4, standard Tg
+Thickness:       1.6 mm
+Outer copper:    1 oz (35 um)
+Min track/space: 0.2 / 0.2 mm     Min drill: 0.3 mm (vias), finished hole sizes in drill file
+Surface finish:  ENIG (0.5 mm pitch QFN on board)
+Solder mask:     green, both sides    Silkscreen: white, top only
+Via treatment:   tented
+Outline:         Edge.Cuts layer (routed); internal cutouts: no
+Impedance ctrl:  none (USB 2.0 full-speed only)
+Quantity:        5    Panelisation: single boards
+Electrical test: yes (flying probe)
+Files:           Gerber X2 + Excellon (mm, absolute origin); drill map included
+Assembly:        top side SMT; BOM + CPL attached; DNP parts excluded; J2/J3 through-hole hand-soldered by customer
+Notes:           3 global fiducials on top; U1 thermal pad has 5 tented thermal vias
