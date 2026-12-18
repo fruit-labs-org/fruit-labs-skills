@@ -37,8 +37,8 @@ main:focus { outline: none; }
 .icon-btn:hover { background: var(--fd-fill); }
 .icon-btn svg { width: 20px; height: 20px; }
 @media (max-width: 760px) {
-  /* full-screen navbar on mobile: edge to edge, flush to the top */
-  .top { flex-wrap: wrap; width: 100%; max-width: none; margin: 0; top: 0; border-radius: 0; border-left: 0; border-right: 0; border-top: 0; padding: 6px 12px; }
+  /* floating pill, full width of the screen on mobile, links spread across the second row */
+  .top { flex-wrap: wrap; width: calc(100% - 16px); border-radius: 26px; padding: 6px 8px; }
   .nav { order: 3; width: 100%; justify-content: space-between; border-top: 1px solid var(--fd-separator); padding-top: 4px; }
   .nav a { padding: 10px; font-size: 14px; }
 }
