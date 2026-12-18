@@ -455,7 +455,7 @@ ${picker()}
 <div><h1>Expert skills for every field, for any AI</h1>
 <p class="lead">Learned from real-time work across every field. Install once and your agent asks the right questions, follows a proven method and checks its work before it calls it done.</p>
 <div class="actions"><a class="btn btn-filled btn-lg" href="/install/">Install in 1 minute</a><a class="btn btn-gray btn-lg" href="/domains/">Browse ${domains.length} domains</a></div>
-<ul class="stats"><li><strong>${SKILLS.length}</strong>skills</li><li><strong>${domains.length}</strong>domains</li><li><strong>${levelCount('proven')}</strong>proven on real work</li><li><strong>6</strong>agents supported</li></ul></div>
+<ul class="stats"><li><strong>${SKILLS.length}</strong>skills</li><li><strong>${domains.length}</strong>domains</li><li><strong>${levelCount('proven')}</strong>proven on real work</li><li><strong>Free</strong>open source (MIT)</li></ul></div>
 ${BERRIES('hero-art')}
 </section>
 <section class="block" aria-labelledby="what"><h2 id="what">What a skill is</h2><p class="lead">A folder of expert know-how that any agent reads only when your task needs it. <a href="/guides/what-are-skills/">Learn more</a>.</p>
