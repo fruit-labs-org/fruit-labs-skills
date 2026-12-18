@@ -10,7 +10,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --grape-ink: #B9A3FF; } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 100px; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; scroll-padding-top: 100px; }
 body { margin: 0; background: var(--fd-bg); color: var(--fd-label); font: 16px/1.55 var(--fd-font-sans); overflow-x: clip; }
 a { color: var(--grape-ink); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
