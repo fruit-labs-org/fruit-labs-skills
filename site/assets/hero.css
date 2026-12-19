@@ -24,7 +24,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .asks li { animation: ask 9s infinite; } .pop { animation: pop 9s infinite; } .work { animation: work 9s infinite; }
   .spark.in { animation: s-in 9s linear infinite; } .spark.out { animation: s-out 9s linear infinite; }
-  .scene .n1 { animation-delay: -6s; } .scene .n2 { animation-delay: -3s; }
+  .scene .n0 { animation-delay: -2s; } .scene .n1 { animation-delay: -8s; } .scene .n2 { animation-delay: -5s; } /* opens on a matching question and answer */
   .scene:hover * { animation-play-state: paused; }
 }
 @keyframes ask { 0%, 31% { background: #6B3CE8; color: #fff; } 34%, 97% { background: var(--fd-surface); color: var(--fd-label); } 100% { background: #6B3CE8; color: #fff; } }
