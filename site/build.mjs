@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { splitFrontmatter, render, escapeHtml as e, plainText } from './lib/markdown.mjs';
 import { makeOutputs, REPO, SITE } from './assets/install-core.mjs';
+import { heroScene } from './lib/hero.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -254,7 +255,7 @@ const creditLine = (d) => (d.credit ? `<p class="credit">By ${e(d.credit.by)} ($
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 {
-  const css = read(path.join(HERE, 'assets/tokens.css')) + '\n' + read(path.join(HERE, 'assets/style.css'));
+  const css = read(path.join(HERE, 'assets/tokens.css')) + '\n' + read(path.join(HERE, 'assets/style.css')) + read(path.join(HERE, 'assets/hero.css'));
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
   fs.copyFileSync(path.join(HERE, 'assets/dm-sans.woff2'), path.join(OUT, 'assets/dm-sans.woff2'));
   assetV.css = sha256(css).slice(0, 10);
@@ -458,15 +459,11 @@ ${picker()}
   const feature = (k, color, h, p) => `<li class="card"><div class="tile t-${color}">${icon(k)}</div><h3>${h}</h3><p>${p}</p></li>`;
   const allPlugin = [`/plugin marketplace add ${REPO}`, '/plugin install all@fruit-labs-skills'].join('\n');
   const levelCount = (l) => SKILLS.filter((s) => s.level === l).length;
-  const body = `<section class="hero">
-<div class="hero-copy"><h1>Expert skills for every field.</h1>
-<p class="lead">For any AI agent, learned from real-time work. Install once and your agent asks the right questions, follows a proven method and checks its work before it calls it done.</p>
-<div class="actions"><a class="btn btn-filled btn-lg" href="/install/">Install in 1 minute</a><a class="btn btn-gray btn-lg" href="/domains/">Browse ${domains.length} domains</a></div>
-</div>
-<div class="stage">${BERRIES('berry-stage')}
-<div class="glass g1"><div><p class="ui-title">Who will use this website? <span>1 of 3</span></p><ul class="ui-list"><li class="on">Local customers <span>Recommended</span></li><li>Other businesses</li><li>You decide</li></ul></div></div>
-<div class="glass g2"><div class="stat-tiles"><p class="stat" style="margin:0">Skills<strong>${SKILLS.length}</strong>${levelCount('proven')} proven on real work</p><p class="stat" style="margin:0">Domains<strong>${domains.length}</strong>Free and open source</p></div></div>
-</div>
+  const body = `<section class="hero skills-hero">
+<h1>Give your AI expert skills</h1>
+<div class="hero-row"><p class="lead">A skill teaches your AI how a professional does the job: what to ask, what to do and what to check. ${SKILLS.length} skills in ${domains.length} fields, free and open source.</p>
+<div class="actions"><a class="btn btn-filled btn-lg" href="/install/">Install in 1 minute</a><a class="btn btn-gray btn-lg" href="/domains/">Browse the skills</a></div></div>
+${heroScene()}
 </section>
 <ol class="stands" id="steps" aria-label="Install in 1 minute">
 <li class="stand on-cherry">${BERRIES('crop')}<h2>1. Pick</h2><p>All skills, a bundle, whole domains or single skills. Then your agent, and global or project.</p><div class="step-end"><a class="btn btn-lg btn-white" href="/install/">Open the installer</a></div></li>

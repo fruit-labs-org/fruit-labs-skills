@@ -1,0 +1,41 @@
+
+/* ---- home hero: the cut orange (site/lib/hero.mjs). One loop is 9 s, 3 s per example. ---- */
+.skills-hero { display: block; padding: clamp(32px, 6vh, 60px) 0 40px; }
+.skills-hero h1 { font-size: clamp(42px, 7.6vw, 104px); line-height: .94; letter-spacing: -.05em; margin: 0; text-wrap: balance; }
+.hero-row { display: flex; align-items: center; justify-content: space-between; gap: 20px 48px; margin: clamp(18px, 3vh, 28px) 0 clamp(20px, 3.4vh, 36px); }
+.hero-row .lead { margin: 0; max-width: 35em; text-wrap: pretty; } .hero-row .actions { flex: none; margin: 0; }
+.scene { --stage: #FFE6CC; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(36px, .34fr) minmax(0, 1.9fr) minmax(36px, .34fr) minmax(0, 1.32fr); align-items: center; padding: 28px clamp(18px, 2.6vw, 36px); border-radius: 44px; background: var(--stage); }
+:root[data-theme='dark'] .scene { --stage: #33200F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .scene { --stage: #33200F; } }
+.scene h2 { font-size: 19px; line-height: 1.25; letter-spacing: -.02em; margin: 0 0 16px; }
+.scene ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.scene .wires { width: 100%; height: 340px; margin-top: 38px; overflow: visible; }
+.asks li { padding: 15px 18px; border-radius: 20px 20px 4px 20px; background: var(--fd-surface); font-size: 17px; font-weight: 600; line-height: 1.3; }
+.orange { display: block; width: 100%; height: auto; max-height: 480px; overflow: visible; }
+.orange text { font-size: 18.5px; font-weight: 700; letter-spacing: -.02em; }
+.stack { display: grid; } .work { grid-area: 1 / 1; padding: 20px; border-radius: 26px; background: var(--fd-surface); box-shadow: var(--fd-shadow-card); }
+.work h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.2; letter-spacing: -.025em; }
+.work li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.35; } .work b { display: block; font-size: 14px; font-weight: 600; color: var(--fd-label-2); }
+.work i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin-top: 5px; border-radius: 50%; background: #147A35; color: #fff; } .work i svg { width: 16px; }
+.wire, .spark { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; } .wire { stroke: #F58A1F; stroke-opacity: .55; stroke-width: 2.5; }
+.spark { stroke: var(--fd-fruit-grape, #7A4DFF); stroke-width: 6; stroke-dasharray: 14 200; stroke-dashoffset: 15; opacity: 0; }
+/* Still state (also used with reduced motion): the first example. */
+.asks .n0 { background: #6B3CE8; color: #fff; } .work.n1, .work.n2 { opacity: 0; } .pop.n0 { transform: translate(var(--dx), var(--dy)); }
+@media (prefers-reduced-motion: no-preference) {
+  .asks li { animation: ask 9s infinite; } .pop { animation: pop 9s infinite; } .work { animation: work 9s infinite; }
+  .spark.in { animation: s-in 9s linear infinite; } .spark.out { animation: s-out 9s linear infinite; }
+  .scene .n1 { animation-delay: -6s; } .scene .n2 { animation-delay: -3s; }
+  .scene:hover * { animation-play-state: paused; }
+}
+@keyframes ask { 0%, 31% { background: #6B3CE8; color: #fff; } 34%, 97% { background: var(--fd-surface); color: var(--fd-label); } 100% { background: #6B3CE8; color: #fff; } }
+@keyframes s-in { 0% { stroke-dashoffset: 15; opacity: 1; } 8% { stroke-dashoffset: -100; opacity: 1; } 8.100%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes pop { 0%, 7% { transform: none; animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); } 13%, 34% { transform: translate(var(--dx), var(--dy)); animation-timing-function: ease-in-out; } 39%, 100% { transform: none; } }
+@keyframes s-out { 0%, 11.900% { stroke-dashoffset: 15; opacity: 0; } 12% { stroke-dashoffset: 15; opacity: 1; } 18% { stroke-dashoffset: -100; opacity: 1; } 18.100%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes work { 0%, 18% { opacity: 0; transform: translateY(8px); } 21%, 50% { opacity: 1; transform: none; } 51.300%, 100% { opacity: 0; transform: none; } }
+@media (max-width: 1000px) {
+  .hero-row { flex-direction: column; align-items: flex-start; }
+  .scene { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 24px 18px; border-radius: 32px; } .scene .wires { display: none; }
+  .orange { max-width: 430px; margin: 0 auto; }
+}
+@media (max-width: 1000px) { .hero-row .actions > * { width: auto; } }
+@media (max-width: 560px) { .hero-row .actions, .hero-row .actions > * { width: 100%; } }
