@@ -1,5 +1,5 @@
 
-/* ---- home hero: the cut orange (site/lib/hero.mjs). One loop is 9 s, 3 s per example. ---- */
+/* ---- home hero: the cut orange (site/lib/hero.mjs). One loop is 15 s, 5 s per example; question, slice and answer always match. ---- */
 .skills-hero { display: block; padding: clamp(32px, 6vh, 60px) 0 40px; }
 .skills-hero h1 { font-size: clamp(42px, 7.6vw, 104px); line-height: .94; letter-spacing: -.05em; margin: 0; text-wrap: balance; }
 .hero-row { display: flex; align-items: center; justify-content: space-between; gap: 20px 48px; margin: clamp(18px, 3vh, 28px) 0 clamp(20px, 3.4vh, 36px); }
@@ -22,16 +22,16 @@
 /* Still state (also used with reduced motion): the first example. */
 .asks .n0 { background: #6B3CE8; color: #fff; } .work.n1, .work.n2 { opacity: 0; } .pop.n0 { transform: translate(var(--dx), var(--dy)); }
 @media (prefers-reduced-motion: no-preference) {
-  .asks li { animation: ask 9s infinite; } .pop { animation: pop 9s infinite; } .work { animation: work 9s infinite; }
-  .spark.in { animation: s-in 9s linear infinite; } .spark.out { animation: s-out 9s linear infinite; }
-  .scene .n0 { animation-delay: -2s; } .scene .n1 { animation-delay: -8s; } .scene .n2 { animation-delay: -5s; } /* opens on a matching question and answer */
+  .asks li { animation: ask 15s infinite; } .pop { animation: pop 15s infinite; } .work { animation: work 15s infinite; }
+  .spark.in { animation: s-in 15s linear infinite; } .spark.out { animation: s-out 15s linear infinite; }
+  .scene .n0 { animation-delay: -2.4s; } .scene .n1 { animation-delay: -12.4s; } .scene .n2 { animation-delay: -7.4s; } /* opens on a matching question and answer */
   .scene:hover * { animation-play-state: paused; }
 }
-@keyframes ask { 0%, 31% { background: #6B3CE8; color: #fff; } 34%, 97% { background: var(--fd-surface); color: var(--fd-label); } 100% { background: #6B3CE8; color: #fff; } }
-@keyframes s-in { 0% { stroke-dashoffset: 15; opacity: 1; } 8% { stroke-dashoffset: -100; opacity: 1; } 8.100%, 100% { stroke-dashoffset: -100; opacity: 0; } }
-@keyframes pop { 0%, 7% { transform: none; animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); } 13%, 34% { transform: translate(var(--dx), var(--dy)); animation-timing-function: ease-in-out; } 39%, 100% { transform: none; } }
-@keyframes s-out { 0%, 11.900% { stroke-dashoffset: 15; opacity: 0; } 12% { stroke-dashoffset: 15; opacity: 1; } 18% { stroke-dashoffset: -100; opacity: 1; } 18.100%, 100% { stroke-dashoffset: -100; opacity: 0; } }
-@keyframes work { 0%, 18% { opacity: 0; transform: translateY(8px); } 21%, 50% { opacity: 1; transform: none; } 51.300%, 100% { opacity: 0; transform: none; } }
+@keyframes ask { 0%, 32.5% { background: #6B3CE8; color: #fff; } 33.4%, 99% { background: var(--fd-surface); color: var(--fd-label); } 100% { background: #6B3CE8; color: #fff; } }
+@keyframes s-in { 0% { stroke-dashoffset: 15; opacity: 1; } 4.5% { stroke-dashoffset: -100; opacity: 1; } 4.6%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes pop { 0%, 4% { transform: none; animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); } 7.5%, 32% { transform: translate(var(--dx), var(--dy)); animation-timing-function: ease-in-out; } 34.5%, 100% { transform: none; } }
+@keyframes s-out { 0%, 6.9% { stroke-dashoffset: 15; opacity: 0; } 7% { stroke-dashoffset: 15; opacity: 1; } 10.5% { stroke-dashoffset: -100; opacity: 1; } 10.6%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes work { 0%, 10% { opacity: 0; transform: translateY(8px); } 12%, 32% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: none; } }
 @media (max-width: 1000px) {
   .hero-row { flex-direction: column; align-items: flex-start; }
   .scene { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 24px 18px; border-radius: 32px; } .scene .wires { display: none; }

@@ -24,4 +24,4 @@ v1.0.0 is live at https://skills.fruitlabs.online (163 skills, 24 domains). Keep
 ## Log
 - 2026-12-18: Repo public, tag v1.0.0, site live, linked from fruitlabs.online.
 - 2026-12-20: Home hero redesigned to match Fruit Brain: a cut orange whose slices are fields; you ask, one slice lifts out, the skill asks, does and checks. Files: `site/lib/hero.mjs`, `site/assets/hero.css`. Examples come from the real skills.
-- 2026-12-20: New hero and the Fruit Design look deployed to https://skills.fruitlabs.online (version 28630638) and pushed.
+- 2026-12-20: New hero and the Fruit Design look deployed to https://skills.fruitlabs.online (version cd045d77) and pushed.
