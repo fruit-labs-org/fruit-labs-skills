@@ -66,7 +66,7 @@ const firstParagraph = (md) => {
   }
   return plainText(p.join(' '));
 };
-const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s);
+const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[\s,;:.(–-]+$/, '') + '…' : s);
 const isoDate = (d) => { const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(d || '')); return m ? m[1] : null; };
 const COLORS = ['grape', 'cherry', 'tangerine', 'blueberry', 'kiwi', 'plum'];
 
@@ -200,6 +200,11 @@ function layout({ title, description = '', path: p, body, nav = '', head = '', b
 <meta property="og:title" content="${e(full)}">
 <meta property="og:description" content="${e(desc)}">
 <meta property="og:url" content="${SITE}${p}">
+<meta property="og:image" content="${SITE}/assets/og.png?v=${assetV.og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fruit Skills: give your AI expert skills">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F3F3F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -208,6 +213,7 @@ function layout({ title, description = '', path: p, body, nav = '', head = '', b
 <link rel="stylesheet" href="/assets/site.css?v=${assetV.css}">
 <script>${THEME_JS}</script>
 <script type="module" src="/assets/app.js?v=${assetV.js}"></script>
+<noscript><style>#theme,.menu-btn,[data-copy],[data-print]{display:none!important}@media(max-width:860px){.top{position:static;flex-wrap:wrap;height:auto;padding:8px 14px;border-radius:30px}.nav{display:flex;order:9;width:100%;gap:0;justify-content:space-between}.nav a{padding:7px 5px;font-size:14px}}</style></noscript>
 ${head}</head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -237,8 +243,8 @@ const phead = ({ title, lead = '', crumb = '', color = 'grape', extra = '' }) =>
   `<div class="phead on-${color}">${BERRIES('crop')}${crumb ? `<p class="crumb">${crumb}</p>` : ''}<h1>${e(title)}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${extra}</div>`;
 const codebox = (id, label, text, hint = '', attrs = '') =>
   `<div class="codebox"${attrs}><div class="codebox-head"><h3 id="${id}-h">${label}</h3><button class="btn btn-sm btn-gray" type="button" data-copy="#${id}" aria-describedby="${id}-h">Copy</button></div><pre id="${id}" tabindex="0"${attrs.includes('data-out') ? '' : ''}>${e(text)}</pre>${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
-const outbox = (key, label, text, hint = '', extra = '') =>
-  `<div class="codebox"${extra}><div class="codebox-head"><h4 id="out-${key}-h">${label}</h4><button class="btn btn-sm btn-gray" type="button" data-copy="#out-${key}" aria-describedby="out-${key}-h">Copy</button></div><pre id="out-${key}" data-out="${key}" tabindex="0" aria-labelledby="out-${key}-h">${e(text)}</pre>${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
+const outbox = (key, label, text, hint = '', extra = '', h = 4) =>
+  `<div class="codebox"${extra}><div class="codebox-head"><h${h} id="out-${key}-h">${label}</h${h}><button class="btn btn-sm btn-gray" type="button" data-copy="#out-${key}" aria-describedby="out-${key}-h">Copy</button></div><pre id="out-${key}" data-out="${key}" tabindex="0" aria-labelledby="out-${key}-h">${e(text)}</pre>${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
 
 function searchBox(id) { return `<div class="search" data-search role="search"><label class="sr-only" for="${id}">Search skills</label><input type="search" id="${id}" placeholder="Search ${SKILLS.length} skills: logo, invoice, blender, landing page…" autocomplete="off"><p class="search-status small muted" aria-live="polite"></p><ul class="results"></ul></div>`; }
 function levelBadge(level) {
@@ -258,6 +264,8 @@ fs.mkdirSync(OUT, { recursive: true });
   const css = read(path.join(HERE, 'assets/tokens.css')) + '\n' + read(path.join(HERE, 'assets/style.css')) + read(path.join(HERE, 'assets/hero.css'));
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
   fs.copyFileSync(path.join(HERE, 'assets/dm-sans.woff2'), path.join(OUT, 'assets/dm-sans.woff2'));
+  fs.copyFileSync(path.join(HERE, 'assets/og.png'), path.join(OUT, 'assets/og.png'));
+  assetV.og = sha256(fs.readFileSync(path.join(HERE, 'assets/og.png'))).slice(0, 10);
   assetV.css = sha256(css).slice(0, 10);
   write('assets/site.css', css);
   const core = read(path.join(HERE, 'assets/install-core.mjs'));
@@ -290,11 +298,14 @@ const BUNDLES = bundlesData.bundles.map((b) => ({ ...b, ids: bundleIds(b) }));
 
 function picker({ fixed = null } = {}) {
   const agent = AGENTS[0];
+  // On /install/ the picker sits right under the h1; on a skill page it sits under an h2.
+  const H = fixed ? 3 : 2;
+  const box = (key, label, text, hint = '', extra = '') => outbox(key, label, text, hint, extra, H + 1);
   const sel = fixed ? [fixed.id] : SKILLS.map((s) => s.id);
   const out = makeOutputs({ catalog: skillsJson, agent, scope: 'global', ref: 'main', selected: sel });
   const agentsSeg = `<fieldset><legend>Agent</legend><div class="seg">${AGENTS.map((a, i) => `<label><input type="radio" name="agent" value="${a.id}"${i === 0 ? ' checked' : ''}><span>${e(a.name)}</span></label>`).join('')}</div><div data-agent-note><p class="small">Installs to <code>${e(agent.global)}/</code> in your home folder.</p></div></fieldset>`;
   const scopeSeg = `<fieldset><legend>Scope</legend><div class="seg"><label><input type="radio" name="scope" value="global" checked><span>Global (user-level)</span></label><label><input type="radio" name="scope" value="project"><span>Project (this repo only)</span></label></div></fieldset>`;
-  const refField = `<label class="field" for="ref">Version <input type="text" id="ref" value="main" autocomplete="off" spellcheck="false" aria-describedby="ref-hint"></label><p class="small muted" id="ref-hint">Use <code>main</code> for the latest, or a release tag${version ? ` such as <code>v${e(version)}</code>` : ''}.</p>`;
+  const refField = `<label class="field" for="ref">Version <input type="text" id="ref" value="main" autocomplete="off" spellcheck="false" aria-describedby="ref-hint"></label><p class="small muted" id="ref-hint">Use <code>main</code> for the latest, or a release tag${version ? ` such as <code>v${e(version)}</code>` : ''}. <span id="ref-error" role="status"></span></p>`;
 
   let tree = '';
   if (!fixed) {
@@ -311,20 +322,20 @@ function picker({ fixed = null } = {}) {
   return `<div id="picker" class="picker"${fixed ? ` data-fixed="${fixed.id}"` : ''}>
 <div class="picker-controls">${fixed ? '' : summaryLine}${tree}${agentsSeg}${scopeSeg}${refField}</div>
 <div class="outputs">
-${fixed ? '' : ''}<h3>a) Copy-paste prompt</h3>
-${outbox('prompt', 'Prompt for your agent', out.prompt, 'Paste it into your agent. It shows you every file and asks before writing anything.')}
-<h3>b) One-line command</h3>
-${outbox('sh', 'macOS / Linux (curl + tar)', out.sh, 'Run it in a terminal' + ' (for project scope, from the repository root). <code>tar -k</code> keeps files you already have; delete an old skill folder first to update it.')}
-${outbox('ps', 'Windows (PowerShell)', out.ps, 'Uses the <code>tar</code> built into Windows 10 and later.')}
-${outbox('verify', 'Optional: check the sha256 of every installed file', '', 'Every line should end in <code>OK</code>. Needs JavaScript to fill in the checksums.', ' data-verify-box')}
-<h3>c) Zip download</h3>
+<h${H}>a) Copy-paste prompt</h${H}>
+${box('prompt', 'Prompt for your agent', out.prompt, 'Paste it into your agent. It shows you every file and asks before writing anything.')}
+<h${H}>b) One-line command</h${H}>
+${box('sh', 'macOS / Linux (curl + tar)', out.sh, 'Run it in a terminal' + ' (for project scope, from the repository root). <code>tar -k</code> keeps files you already have; delete an old skill folder first to update it.')}
+${box('ps', 'Windows (PowerShell)', out.ps, 'Uses the <code>tar</code> built into Windows 10 and later.')}
+${box('verify', 'Optional: check the sha256 of every installed file', '', 'Every line should end in <code>OK</code>. Needs JavaScript to fill in the checksums.', ' data-verify-box')}
+<h${H}>c) Zip download</h${H}>
 <div class="codebox"><ul class="ziplist" data-zips>${out.zips.map((z) => `<li><a href="${z.url}">${e(z.name)}.zip</a></li>`).join('')}</ul><p class="hint">From the latest GitHub release. Each zip holds the skill folders of a domain: unzip them into your skills folder.</p></div>
-<h3>d) Claude Code plugin</h3>
-${outbox('plugin', 'Type these in Claude Code', out.plugin.join('\n'), 'The plugin installs whole domains (or <code>all</code>). Claude Code only.')}
-<h3>Manage installed skills</h3>
-<details><summary>Update prompt</summary>${outbox('update', 'Update', out.update)}</details>
-<details><summary>List installed prompt</summary>${outbox('list', 'List installed', out.list)}</details>
-<details><summary>Uninstall prompt</summary>${outbox('uninstall', 'Uninstall', out.uninstall)}</details>
+<h${H}>d) Claude Code plugin</h${H}>
+${box('plugin', 'Type these in Claude Code', out.plugin.join('\n'), 'The plugin installs whole domains (or <code>all</code>). Claude Code only.')}
+<h${H}>Manage installed skills</h${H}>
+<details><summary>Update prompt</summary>${box('update', 'Update', out.update)}</details>
+<details><summary>List installed prompt</summary>${box('list', 'List installed', out.list)}</details>
+<details><summary>Uninstall prompt</summary>${box('uninstall', 'Uninstall', out.uninstall)}</details>
 </div></div>
 <script type="application/json" id="agents-data">${JSON.stringify({ agents: AGENTS }).replace(/</g, '\\u003c')}</script>`;
 }
@@ -363,7 +374,7 @@ for (const d of domains) {
     const others = s.files.filter((f) => !f.path.startsWith('references/') && f.path !== 'SKILL.md');
     const rawAbs = SITE + url.raw(s);
     const chat = `Read ${rawAbs} and follow this skill for my task: `;
-    const lead = e(clip(s.description, 420));
+    const lead = e(clip(s.description.replace(/`/g, ''), 420));
     const crumb = `<a href="/domains/">Domains</a> › <a href="${url.domain(d.slug)}">${e(d.title)}</a>`;
     const extra = `${badges(s, { works: false })}${d.credit ? `<p class="credit" style="color:inherit">By ${e(d.credit.by)} (${e(d.credit.license)}). <a href="/domains/${d.slug}/notice/">Notice and licence</a></p>` : ''}`;
     const body = `${phead({ title: s.title, lead, crumb, color: d.color, extra })}
@@ -404,7 +415,7 @@ ${picker({ fixed: s })}
 
 /* ---------------- pages: domains ---------------- */
 function skillCard(s, d) {
-  return `<li class="card"><h3><a class="stretch" href="${url.skill(s)}">${e(s.title)}</a></h3><p><code>${e(s.name)}</code></p><p style="margin-top:8px">${e(clip(s.description, 220))}</p>${badges(s)}${d.credit ? `<p class="credit below">By ${e(d.credit.by)} (${e(d.credit.license)})</p>` : ''}</li>`;
+  return `<li class="card"><h3><a class="stretch" href="${url.skill(s)}">${e(s.title)}</a></h3><p><code>${e(s.name)}</code></p><p style="margin-top:8px">${e(clip(s.description.replace(/`/g, ''), 220))}</p>${badges(s)}${d.credit ? `<p class="credit below">By ${e(d.credit.by)} (${e(d.credit.license)})</p>` : ''}</li>`;
 }
 function domainOverview(d) {
   if (!d.readme) return d.skills.length ? '' : '<p>Skills for this domain are on the way.</p>';
@@ -412,13 +423,18 @@ function domainOverview(d) {
   const lines = d.readme.replace(/^#\s+.+$/m, '').split('\n');
   const kept = lines.filter((l) => { const m = /^\s*[-*]\s+\*\*([a-z0-9-]+)\*\*/.exec(l); return !(m && names.has(m[1])); });
   let md = kept.join('\n').replace(/^(#+\s*)?skills:?\s*$/gim, '').trim();
+  // The page head already shows the first paragraph.
+  const [first, ...rest] = md.split(/\n\s*\n/);
+  if (d.summary && firstParagraph(first) === d.summary) md = rest.join('\n\n').trim();
+  if (!md) return '';
   return render(md, { shiftHeadings: 1, resolveHref: (h) => (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(h) ? h : h === 'NOTICE.md' ? `/domains/${d.slug}/notice/` : url.ghBlob(`domains/${d.slug}/${h}`)), codeLink: (t) => (t === 'NOTICE.md' && d.notice ? `/domains/${d.slug}/notice/` : null) }).html;
 }
 for (const d of domains) {
+  const overview = domainOverview(d);
   const counts = ['proven', 'starter', 'third-party'].map((l) => [l, d.skills.filter((s) => s.level === l).length]).filter(([, n]) => n);
   const body = `${phead({ title: d.title, crumb: '<a href="/domains/">Domains</a>', color: d.color, lead: e(d.summary || `${d.skills.length} skills`), extra: `<ul class="badges"><li class="badge">${d.skills.length} skill${d.skills.length === 1 ? '' : 's'}</li>${counts.map(([l, n]) => `<li class="badge">${n} ${l}</li>`).join('')}</ul>${d.credit ? `<p class="credit" style="color:inherit">By ${e(d.credit.by)} (${e(d.credit.license)}). <a href="/domains/${d.slug}/notice/">Notice and licence</a></p>` : ''}` })}
 <div class="actions">${d.skills.length ? `<a class="btn btn-filled" href="/install/?skills=${encodeURIComponent(`${d.slug}/*`)}">Install this domain</a>` : ''}${d.cheat ? `<a class="btn btn-gray" href="${url.cheat(d.slug)}">Printable cheatsheet</a>` : ''}${d.readme ? `<a class="btn btn-gray" href="/raw/${d.slug}/README.md">Raw README</a>` : ''}</div>
-<div class="layout narrow" style="margin-top:20px"><div class="prose">${domainOverview(d)}</div></div>
+${overview ? `<div class="layout narrow" style="margin-top:20px"><div class="prose">${overview}</div></div>` : ''}
 <section class="block" aria-labelledby="skills-h"><h2 id="skills-h">Skills</h2>
 ${d.skills.length ? `<ul class="grid" style="list-style:none;padding:0;margin:0">${d.skills.map((s) => skillCard(s, d)).join('\n')}</ul>` : '<p>No skills yet.</p>'}
 </section>`;
@@ -433,7 +449,7 @@ ${d.credit?.licenseFile ? `<p><a href="/raw/${d.slug}/${d.credit.licenseFile}">F
 const domainCard = (d) => `<li class="card"><div class="tile t-${d.color}" aria-hidden="true">${e(d.title.replace(/[^A-Za-z0-9]/g, '').slice(0, 2))}</div><h3><a class="stretch" href="${url.domain(d.slug)}">${e(d.title)}</a></h3><p>${e(clip(d.summary || '', 160))}</p><p class="meta">${d.skills.length} skill${d.skills.length === 1 ? '' : 's'}${d.credit ? ` · by ${e(d.credit.by)}` : ''}</p></li>`;
 const domainGrid = () => `<ul class="grid" style="list-style:none;padding:0;margin:0">${domains.map(domainCard).join('\n')}</ul>`;
 
-page('/domains/', layout({ title: 'Domains', description: 'Every Fruit Labs Skills domain.', path: '/domains/', nav: '/domains/', body: `${phead({ title: 'Domains', lead: `${SKILLS.length} skills in ${domains.length} domains, grouped by profession.` })}${searchBox('q-domains')}<div style="margin-top:24px">${domainGrid()}</div>` }));
+page('/domains/', layout({ title: 'Domains', description: 'Every Fruit Labs Skills domain.', path: '/domains/', nav: '/domains/', body: `${phead({ title: 'Domains', lead: `${SKILLS.length} skills in ${domains.length} domains, grouped by profession.` })}${searchBox('q-domains')}<h2 class="sr-only">All domains</h2><div style="margin-top:24px">${domainGrid()}</div>` }));
 
 /* ---------------- install page ---------------- */
 {
@@ -481,7 +497,7 @@ ${feature('check', 'kiwi', 'Testing built in', 'A quality bar mapped to real sta
 ${codebox('home-plugin', 'Paste into Claude Code', allPlugin, 'Or install one domain: <code>/plugin install &lt;domain&gt;@fruit-labs-skills</code>.')}
 <div class="actions"><a class="btn btn-filled" href="/install/">Open the installer</a><a class="btn btn-gray" href="/guides/installing/">Global or project?</a></div>
 </section>
-<section class="block" aria-labelledby="domains-h"><div class="block-head"><div><h2 id="domains-h">Domains</h2><p class="lead">Grouped by profession. Each has a printable cheatsheet.</p></div></div>
+<section class="block" aria-labelledby="domains-h"><div class="block-head"><div><h2 id="domains-h">Domains</h2><p class="lead">Grouped by profession, ${domains.every((d) => d.cheat) ? 'each' : 'almost all'} with a printable cheatsheet.</p></div></div>
 ${searchBox('q-home')}<div style="margin-top:20px">${domainGrid()}</div></section>
 <section class="block" aria-labelledby="bundles-h"><h2 id="bundles-h">Bundles</h2><p class="lead">Ready-made sets for common kinds of work. Open one in the installer and adjust.</p>
 <ul class="grid" style="list-style:none;padding:0;margin:0">${BUNDLES.map((b) => `<li class="card"><div class="tile t-${b.color || 'grape'}" aria-hidden="true">${b.ids.length}</div><h3><a class="stretch" href="/install/?bundle=${b.id}">${e(b.name)}</a></h3><p>${e(b.blurb || '')}</p><p class="meta">${b.ids.length} skill${b.ids.length === 1 ? '' : 's'}</p></li>`).join('')}</ul></section>
@@ -530,23 +546,23 @@ ${codebox(`tpl-${t.name}-prompt`, 'Copy-paste prompt', prompt)}${codebox(`tpl-${
   }).join('\n');
   const body = `${phead({ title: 'Project templates', lead: 'Starter folders with AGENTS.md, MEMORY.md and the skills to install, so any agent can pick up the project.', crumb: '<a href="/guides/">Guides</a>', color: 'tangerine' })}<div class="layout"><div>${items || '<p>No templates yet.</p>'}</div><aside class="aside">${guideNav('templates')}</aside></div>`;
   page('/guides/templates/', layout({ title: 'Project templates', description: 'Project templates for agent-run work.', path: '/guides/templates/', body, nav: '/guides/' }));
-  page('/templates/', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Templates</title><meta http-equiv="refresh" content="0; url=/guides/templates/"><link rel="canonical" href="${SITE}/guides/templates/"></head><body><p><a href="/guides/templates/">Project templates</a></p></body></html>`);
+  page('/templates/', `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Templates</title><meta http-equiv="refresh" content="0; url=/guides/templates/"><link rel="canonical" href="${SITE}/guides/templates/"></head><body><p><a href="/guides/templates/">Project templates</a></p></body></html>`, { sitemap: false });
 }
-page('/guides/', layout({ title: 'Guides', description: 'Learn what skills are, how to install them and how to get the most out of them.', path: '/guides/', nav: '/guides/', body: `${phead({ title: 'Guides', lead: 'What skills are, how to install them, and how to get senior-level work out of any agent.' })}<ul class="grid" style="list-style:none;padding:0;margin:0">${[...guides.map((g) => ({ href: `/guides/${g.slug}/`, title: g.title, d: g.description })), { href: '/guides/templates/', title: 'Project templates', d: `${templates.length} starter folders with download and copy prompts.` }].map((g, i) => `<li class="card"><div class="tile t-${COLORS[i % COLORS.length]}" aria-hidden="true">${i + 1}</div><h3><a class="stretch" href="${g.href}">${e(g.title)}</a></h3><p>${e(g.d)}</p></li>`).join('')}</ul>` }));
+page('/guides/', layout({ title: 'Guides', description: 'Learn what skills are, how to install them and how to get the most out of them.', path: '/guides/', nav: '/guides/', body: `${phead({ title: 'Guides', lead: 'What skills are, how to install them, and how to get senior-level work out of any agent.' })}<h2 class="sr-only">All guides</h2><ul class="grid" style="list-style:none;padding:0;margin:0">${[...guides.map((g) => ({ href: `/guides/${g.slug}/`, title: g.title, d: g.description })), { href: '/guides/templates/', title: 'Project templates', d: `${templates.length} starter folders with download and copy prompts.` }].map((g, i) => `<li class="card"><div class="tile t-${COLORS[i % COLORS.length]}" aria-hidden="true">${i + 1}</div><h3><a class="stretch" href="${g.href}">${e(g.title)}</a></h3><p>${e(g.d)}</p></li>`).join('')}</ul>` }));
 
 /* ---------------- cheatsheets ---------------- */
 for (const d of domains.filter((x) => x.cheat)) {
   const r = render(splitFrontmatter(d.cheat).body, { resolveHref: (h) => (/^([a-z]+:|#|\/)/i.test(h) ? h : url.ghBlob(`domains/${d.slug}/${h}`)) });
   const body = `${phead({ title: `${d.title} cheatsheet`, crumb: '<a href="/cheatsheets/">Cheatsheets</a>', color: d.color, lead: `The ${d.title.toLowerCase()} rules and commands that matter most, on one page.` })}
 <div class="actions no-print" style="margin-bottom:20px"><button class="btn btn-filled" type="button" data-print>Print / Save as PDF</button><a class="btn btn-gray" href="${url.domain(d.slug)}">${e(d.title)} skills</a><a class="btn btn-gray" href="/raw/${d.slug}/CHEATSHEET.md">Raw Markdown</a></div>
-<div class="sheet"><div class="prose">${r.html}</div><p class="sheet-foot">Fruit Labs Skills · ${SITE.replace('https://', '')}${url.cheat(d.slug)} · MIT</p></div>`;
+<div class="sheet"><div class="prose">${r.html.replace(/<h1( [^>]*)?>([\s\S]*?)<\/h1>/, '<p class="sheet-title">$2</p>')}</div><p class="sheet-foot">Fruit Labs Skills · ${SITE.replace('https://', '')}${url.cheat(d.slug)} · MIT</p></div>`;
   page(url.cheat(d.slug), layout({ title: `${d.title} cheatsheet`, description: `Printable ${d.title} cheatsheet.`, path: url.cheat(d.slug), body, nav: '/cheatsheets/' }));
 }
 {
   const withSheet = domains.filter((d) => d.cheat);
   const without = domains.filter((d) => !d.cheat);
   const body = `${phead({ title: 'Cheatsheets', lead: 'One printable A4 page per domain: the rules and commands that matter most.', color: 'cherry' })}
-${withSheet.length ? `<ul class="grid" style="list-style:none;padding:0;margin:0">${withSheet.map((d) => `<li class="card"><div class="tile t-${d.color}" aria-hidden="true">${e(d.title.replace(/[^A-Za-z0-9]/g, '').slice(0, 2))}</div><h3><a class="stretch" href="${url.cheat(d.slug)}">${e(d.title)}</a></h3><p>${e(clip(d.summary, 140))}</p></li>`).join('')}</ul>` : '<p>No cheatsheets yet.</p>'}
+${withSheet.length ? `<h2 class="sr-only">All cheatsheets</h2><ul class="grid" style="list-style:none;padding:0;margin:0">${withSheet.map((d) => `<li class="card"><div class="tile t-${d.color}" aria-hidden="true">${e(d.title.replace(/[^A-Za-z0-9]/g, '').slice(0, 2))}</div><h3><a class="stretch" href="${url.cheat(d.slug)}">${e(d.title)}</a></h3><p>${e(clip(d.summary, 140))}</p></li>`).join('')}</ul>` : '<p>No cheatsheets yet.</p>'}
 ${without.length ? `<p class="muted" style="margin-top:24px">Coming soon: ${without.map((d) => e(d.title)).join(', ')}.</p>` : ''}`;
   page('/cheatsheets/', layout({ title: 'Cheatsheets', description: 'Printable cheatsheets per domain.', path: '/cheatsheets/', body, nav: '/cheatsheets/' }));
 }
@@ -556,17 +572,22 @@ ${without.length ? `<p class="muted" style="margin-top:24px">Coming soon: ${with
   const cl = exists(path.join(ROOT, 'CHANGELOG.md')) ? read(path.join(ROOT, 'CHANGELOG.md')) : '';
   const r = cl ? render(cl, { dropTitle: true, resolveHref: (h) => (/^([a-z]+:|#|\/)/i.test(h) ? h : url.ghBlob(h)) }) : { html: '<p>No changes recorded yet.</p>', headings: [] };
   const entries = [];
+  const json = []; // the same entries as plain text, in the shape every Fruit Labs product publishes
   if (cl) {
     const parts = cl.split(/^## +/m).slice(1);
     const h2s = r.headings.filter((h) => h.level === 2);
     parts.forEach((part, i) => {
       const [head, ...rest] = part.split('\n');
       const date = isoDate((/(\d{4}-\d{2}-\d{2})/.exec(head) || [])[1]);
+      const lines = rest.join('\n').split('\n').reduce((a, l) => { const m = /^[-*]\s+(.*)/.exec(l); if (m) a.push(m[1]); else if (l.trim() && !/^#/.test(l)) a.length ? (a[a.length - 1] += ` ${l.trim().replace(/^[-*]\s+/, '')}`) : a.push(l.trim()); return a; }, []);
+      const label = head.replace(/[[\]]/g, '').trim().split(/\s/)[0];
+      json.push({ version: /^v?\d/.test(label) ? label.replace(/^v/, '') : label, date, changes: lines.map((l) => plainText(l)) });
       entries.push({ title: plainText(head.trim()), date, id: h2s[i]?.id || '', html: render(rest.join('\n')).html });
     });
   }
-  const body = `${phead({ title: 'Changelog', lead: 'What changed, release by release. <a href="/feed.xml">Subscribe with RSS</a>.', color: 'kiwi' })}<div class="layout narrow"><article class="prose">${r.html}</article></div>`;
+  const body = `${phead({ title: 'Changelog', lead: 'What changed in the skills and on this site. <a href="/feed.xml">Subscribe with RSS</a>.', color: 'kiwi' })}<div class="layout narrow"><article class="prose">${r.html}</article></div>`;
   page('/changelog/', layout({ title: 'Changelog', description: 'Fruit Labs Skills changelog.', path: '/changelog/', body }));
+  write('changelog.json', `${JSON.stringify({ product: 'Fruit Skills', version: json.find((x) => /^\d/.test(x.version))?.version || version, updated: json.map((x) => x.date).filter(Boolean).sort().pop() || null, entries: json }, null, 2)}\n`);
   const rfc822 = (d) => new Date(`${d || new Date().toISOString().slice(0, 10)}T00:00:00Z`).toUTCString();
   const items = entries.map((en) => `  <item>\n    <title>${e(en.title)}</title>\n    <link>${SITE}/changelog/#${en.id}</link>\n    <guid isPermaLink="false">fruit-labs-skills-${e(en.title)}</guid>\n    ${en.date ? `<pubDate>${rfc822(en.date)}</pubDate>\n    ` : ''}<description>${e(en.html)}</description>\n  </item>`).join('\n');
   write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n  <title>Fruit Labs Skills changelog</title>\n  <link>${SITE}/changelog/</link>\n  <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n  <description>New and updated expert skills for AI agents.</description>\n  <language>en</language>\n  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${items}\n</channel>\n</rss>\n`);
@@ -599,13 +620,22 @@ write('_headers', `/*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-${THEME_HASH}'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-${THEME_HASH}' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+/*.md
+  ! Content-Type
+  Content-Type: text/markdown; charset=utf-8
+/*.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+${['py', 'sh', 'ts', 'js', 'mjs', 'csv', 'yml', 'toml', 'srt', 'mmd', 'feature', 'jsonl'].map((x) => `/raw/*.${x}\n  ! Content-Type\n  Content-Type: text/plain; charset=utf-8`).join('\n')}
 /raw/*
   Access-Control-Allow-Origin: *
   Content-Security-Policy: sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'
 /skills.json
+  Access-Control-Allow-Origin: *
+/changelog.json
   Access-Control-Allow-Origin: *
 /llms.txt
   Access-Control-Allow-Origin: *

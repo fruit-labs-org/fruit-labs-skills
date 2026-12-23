@@ -5,8 +5,12 @@ export const REPO = 'fruit-labs-org/fruit-labs-skills';
 export const SITE = 'https://skills.fruitlabs.online';
 const NAME = REPO.split('/')[1];
 
+// Release tags are vX.Y.Z (see AGENTS.md). Free text is refused even when it is shell-safe: the ref also lands in a prompt that an agent reads.
+export const validRef = (ref) => /^(main|v\d{1,4}\.\d{1,4}\.\d{1,4}(-(alpha|beta|rc)\.?\d{0,3})?)$/.test(String(ref || '').trim());
+
 export function refInfo(ref) {
-  const r = String(ref || 'main').trim() || 'main';
+  // The ref goes into shell commands and can come from a link, so anything that isn't a release tag falls back to main.
+  const r = validRef(ref) ? String(ref).trim() : 'main';
   if (r === 'main') return { ref: 'main', label: 'main (latest)', url: `https://codeload.github.com/${REPO}/tar.gz/refs/heads/main`, top: `${NAME}-main`, isTag: false };
   // GitHub drops a leading "v" from the tag in the archive's top folder name (v1.2.0 -> name-1.2.0).
   return { ref: r, label: `release ${r}`, url: `https://codeload.github.com/${REPO}/tar.gz/refs/tags/${encodeURIComponent(r)}`, top: `${NAME}-${r.replace(/^v(?=\d)/, '')}`, isTag: true };

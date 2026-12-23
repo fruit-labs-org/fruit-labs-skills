@@ -1,5 +1,5 @@
 // Fruit Labs Skills: theme, copy buttons, search, install picker. Vanilla JS, no dependencies.
-import { makeOutputs } from './install-core.mjs';
+import { makeOutputs, validRef } from './install-core.mjs';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -44,11 +44,12 @@ document.addEventListener('click', async (e) => {
     else text = src;
     if (btn.dataset.prefix) text = btn.dataset.prefix + text;
     const ok = await copyText(text);
-    const label = btn.textContent;
+    btn.dataset.label ||= btn.textContent; // a second click must not save "Copied" as the label
+    clearTimeout(btn.copyTimer);
     btn.textContent = ok ? 'Copied' : 'Copy failed';
     btn.classList.toggle('copied', ok);
     announce(ok ? 'Copied to clipboard' : 'Copy failed. Select the text and copy it by hand.');
-    setTimeout(() => { btn.textContent = label; btn.classList.remove('copied'); }, 1600);
+    btn.copyTimer = setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove('copied'); }, 1600);
   }
   if (e.target.closest('[data-print]')) window.print();
 });
@@ -168,16 +169,24 @@ function initPicker(root) {
     $$('[data-only-agent]', root).forEach((el) => { el.hidden = el.dataset.onlyAgent !== agent.id; });
     $$('[data-not-agent]', root).forEach((el) => { el.hidden = el.dataset.notAgent === agent.id; });
 
+    if (refInput) {
+      const bad = !!refInput.value.trim() && !validRef(refInput.value);
+      refInput.setAttribute('aria-invalid', String(bad));
+      const err = $('#ref-error', root);
+      if (err) err.textContent = bad ? 'That is not a release tag, so the commands use main.' : '';
+    }
+
     if (!catalog) return;
     const out = makeOutputs({ catalog, agent, scope: sc, ref: refInput ? refInput.value : 'main', selected: sel });
     for (const el of $$('[data-out]', root)) {
       const k = el.dataset.out;
-      if (k === 'plugin') el.textContent = out.plugin.join('\n');
+      if (k === 'plugin') el.textContent = out.plugin.join('\n') || out.sh.replace(/^# /, '');
       else if (k in out) el.textContent = out[k] || '';
     }
     const zips = $('[data-zips]', root);
     if (zips) {
       zips.innerHTML = '';
+      if (!out.zips.length) { const li = document.createElement('li'); li.textContent = out.update; zips.append(li); }
       for (const z of out.zips) {
         const li = document.createElement('li');
         const a = document.createElement('a'); a.href = z.url; a.textContent = `${z.name}.zip`;
@@ -193,10 +202,10 @@ function initPicker(root) {
       const u = new URL(location.href);
       const whole = out.summary.all ? ['*'] : [...out.summary.whole.map((w) => `${w.domain}/*`), ...out.summary.partial.flatMap((p) => p.skills.map((s) => s.id))];
       u.searchParams.delete('bundle');
-      whole.length ? u.searchParams.set('skills', whole.join(',')) : u.searchParams.delete('skills');
+      whole.length ? u.searchParams.set('skills', whole.join(',')) : u.searchParams.set('skills', 'none'); // so a reload keeps the empty choice
       u.searchParams.set('agent', agent.id);
       u.searchParams.set('scope', sc);
-      if (refInput && refInput.value && refInput.value !== 'main') u.searchParams.set('ref', refInput.value); else u.searchParams.delete('ref');
+      if (out.ref.isTag) u.searchParams.set('ref', out.ref.ref); else u.searchParams.delete('ref');
       history.replaceState(null, '', u);
     }
   }
@@ -241,7 +250,10 @@ function initPicker(root) {
       li.hidden = !any;
       const tg = $('.toggle', li);
       const kids = $('.kids', li);
-      if (q && any) { tg.setAttribute('aria-expanded', 'true'); kids.hidden = false; }
+      if (!('open' in li.dataset)) li.dataset.open = String(!kids.hidden); // remember it, to put back when the filter is cleared
+      const open = q ? any : li.dataset.open === 'true';
+      tg.setAttribute('aria-expanded', String(open)); kids.hidden = !open;
+      if (!q) delete li.dataset.open;
     }
     const fs = $('#filter-status', root);
     if (fs) fs.textContent = q ? `${shown} skill${shown === 1 ? '' : 's'} match` : '';
@@ -263,7 +275,7 @@ if (menuBtn && navEl) {
   };
   menuBtn.addEventListener('click', () => set(!document.body.classList.contains('menu-open')));
   navEl.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { set(false); menuBtn.focus(); } });
   document.addEventListener('click', (e) => { if (!e.target.closest('.top, .side')) set(false); });
   matchMedia('(min-width: 861px)').addEventListener('change', () => set(false));
 }
@@ -276,3 +288,10 @@ if (palette?.showModal) {
   document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); } });
   palette.addEventListener('click', (e) => { if (e.target === palette) palette.close(); });
 }
+
+// Code and tables that scroll sideways must be reachable with the keyboard
+const markScrollers = () => $$('.prose pre, .tablewrap').forEach((el) => {
+  if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) el.tabIndex = 0; else el.removeAttribute('tabindex');
+});
+markScrollers();
+addEventListener('resize', markScrollers);
