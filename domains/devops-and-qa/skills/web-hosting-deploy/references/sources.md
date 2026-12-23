@@ -15,7 +15,7 @@
 - AWS root user best practices: https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html
 - AWS admin security best practices: https://docs.aws.amazon.com/signin/latest/userguide/best-practices-admin.html
 - AWS IAM security best practices: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
-- AWS Well-Architected SEC01-BP02: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_securely_operate_aws_account.html
+- AWS Well-Architected SEC01-BP02, secure the root user (Security Pillar; AWS marks this copy as historical; checked 2026-12-23): https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_securely_operate_aws_account.html
 - Let's Encrypt CAA: https://letsencrypt.org/docs/caa/ and RFC 8659: https://datatracker.ietf.org/doc/html/rfc8659
 
 ## Not independently verified in this pass (search budget ran out)

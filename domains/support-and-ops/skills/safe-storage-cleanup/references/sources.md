@@ -13,7 +13,7 @@
 - Docker `system df` / prune: https://docs.docker.com/reference/cli/docker/system/df/ and https://docs.docker.com/engine/manage-resources/pruning/
 - Windows DISM component cleanup: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder
 - macOS Time Machine local snapshots (`tmutil`): `man tmutil`
-- rsync (macOS ships openrsync, GNU rsync elsewhere): https://man.openbsd.org/rsync
+- rsync `-a` (checked 2026-12-23): openrsync, which macOS ships: https://man.openbsd.org/openrsync.1 ; GNU/Samba rsync elsewhere: https://download.samba.org/pub/rsync/rsync.1
 - shasum / sha256sum: `man shasum`, https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html
 
 These pages were not re-opened this session (web search quota ran out); the commands are long-standing and were cross-checked against the tools' `--help` where installed.

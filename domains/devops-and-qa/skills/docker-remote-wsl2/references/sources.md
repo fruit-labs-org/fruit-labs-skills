@@ -4,7 +4,7 @@
 - Docker: configure remote access for the daemon: https://docs.docker.com/engine/daemon/remote-access/
 - Docker: Linux post-install (the `docker` group grants root-level privileges): https://docs.docker.com/engine/install/linux-postinstall/
 - Docker: install on Ubuntu (conflicting packages incl. `docker.io`; docker-ce repo): https://docs.docker.com/engine/install/ubuntu/
-- `docker system dial-stdio` (hidden helper the SSH connection uses on the remote): https://man.archlinux.org/man/docker-system-dial-stdio.1.en
+- `docker system dial-stdio` (hidden helper the SSH connection uses on the remote; Docker CLI source, checked 2026-12-23): https://github.com/docker/cli/blob/master/cli/command/system/dial_stdio.go
 - VS Code: remote Docker over SSH (key auth, known_hosts prerequisites): https://code.visualstudio.com/docs/containers/ssh
 - Microsoft: OpenSSH server configuration (DefaultShell, sshd_config, PATH): https://learn.microsoft.com/windows-server/administration/openssh/openssh-server-configuration
 - Microsoft: OpenSSH key management (administrators_authorized_keys and its icacls ACL; key sessions lack outbound credentials): https://learn.microsoft.com/windows-server/administration/openssh/openssh_keymanagement

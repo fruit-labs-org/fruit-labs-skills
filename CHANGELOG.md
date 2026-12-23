@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+- Replaced eight dead source links in eight skills: `web-hosting-deploy`, `docker-remote-wsl2`, `graphic-design-render-toolchain`, `billing-pos-software`, `safe-storage-cleanup`, `mobile-android-app`, `mobile-cross-platform-app` and `social-analytics-report`.
+- `billing-pos-software`: the Malaysia e-Invoice phases now follow the official LHDN timeline, including phase 4 (up to MYR 5 million, from 1 January 2026) and the exemption below MYR 3 million.
+- `social-analytics-report`: softer wording on how a Views-based engagement rate compares with the old one, to match its source.
+
 ## Website 2026-12-23
 - Skill files and `llms.txt` now open with the right characters (dashes, arrows and symbols were garbled in the browser).
 - The installer ignores a version that isn't `main` or a release tag, so a crafted link can no longer put extra commands into the text you copy.

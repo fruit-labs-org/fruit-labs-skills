@@ -27,11 +27,12 @@
 - **Documents:** invoice, credit note, debit note, refund note, and self-billed variants.
 - **B2C:** where buyers don't ask for an e-Invoice, a **consolidated e-Invoice** of the month's receipts is submitted within the allowed days after month end (confirm days; some activities are excluded from consolidation).
 - **Cancel/reject window:** 72 hours after validation (supplier cancels or buyer rejects); after that, use credit/debit notes.
-- **Phases (as reported):**
+- **Phases (LHDN timeline, checked 2026-12-23):**
   - Phase 1: turnover/revenue above MYR 100 million — from 1 Aug 2024
   - Phase 2: above MYR 25 million to 100 million — from 1 Jan 2025
   - Phase 3: above MYR 5 million to 25 million — from 1 Jul 2025
-  - Smaller businesses: deferred and the exemption threshold raised more than once (to MYR 1 million for 2026, then reported raised to **MYR 3 million from 1 Sep 2026**; penalty-free relaxation periods announced). **Re-check the official timeline before deciding a client is in or out of scope.**
+  - Phase 4: up to MYR 5 million — from 1 Jan 2026
+  - Exempt: below **MYR 3 million**. The threshold was raised more than once (news reports: from MYR 1 million to 3 million, effective 1 Sep 2026; penalty-free relaxation periods announced). **Re-check the official timeline before deciding a client is in or out of scope.**
   - Reported: even exempt businesses may need an individual e-Invoice for single transactions above a value limit — confirm.
 - **Sandbox:** MyInvois has a pre-production environment; get client ID/secret (`MYINVOIS_CLIENT_ID`, `MYINVOIS_CLIENT_SECRET`) and a digital certificate before development.
 

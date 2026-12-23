@@ -18,6 +18,6 @@
 - Android accessibility: https://developer.android.com/guide/topics/ui/accessibility
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 - OWASP MASVS: https://mas.owasp.org/MASVS/
-- FCM HTTP v1 migration: https://firebase.google.com/docs/cloud-messaging/migrate-v1
+- FCM send with HTTP v1 (checked 2026-12-23): https://firebase.google.com/docs/cloud-messaging/send/v1-api
 
 Unverified/not stated: exact API 37 Play deadline (not announced at time of writing); latest Compose BOM newer than 2026.08.00.

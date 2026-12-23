@@ -11,7 +11,7 @@
 - Expo SDK 58: https://expo.dev/changelog/sdk-58
 - Expo New Architecture guide: https://docs.expo.dev/guides/new-architecture
 - Expo notifications: https://docs.expo.dev/push-notifications/overview/
-- FCM HTTP v1 migration: https://firebase.google.com/docs/cloud-messaging/migrate-v1
+- FCM legacy HTTP API retired in 2024 (Microsoft; Google's own migration page is gone; checked 2026-12-23): https://learn.microsoft.com/en-us/azure/notification-hubs/firebase-migration-rest
 - FCM send with v1 API: https://firebase.google.com/docs/cloud-messaging/send/v1-api
 - APNs token-based connection: https://developer.apple.com/documentation/usernotifications/establishing-a-token-based-connection-to-apns
 - Android notification permission: https://developer.android.com/develop/ui/views/notifications/notification-permission

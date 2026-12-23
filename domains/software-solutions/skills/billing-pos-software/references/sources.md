@@ -10,7 +10,7 @@
 - E-invoice system (IRP, schema): https://einvoice1.gst.gov.in/
 
 ## Malaysia
-- LHDN e-Invoice implementation timeline (official): https://www.hasil.gov.my/en/e-invoice/implementation-of-e-invoicing-in-malaysia/e-invoice-implementation-timeline
+- LHDN e-Invoice implementation timeline (official; page updated 30 Aug 2026, checked 2026-12-23): https://www.hasil.gov.my/en/e-invois/pelaksanaan-e-invois-di-malaysia/garis-masa-pelaksanaan-e-invois/
 - IRBM e-Invoice Guideline: https://www.hasil.gov.my/wp-content/uploads/IRBM-e-Invoice-Guideline.pdf
 - MyInvois SDK / API docs: https://sdk.myinvois.hasil.gov.my/
 - Threshold raised to MYR 3 million from 1 Sep 2026 (news): https://thestar.com.my/news/nation/2026/08/30/over-11-million-businesses-to-benefit-from-higher-e-invoicing-threshold-says-lhdn

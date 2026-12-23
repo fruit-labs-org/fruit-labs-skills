@@ -22,7 +22,8 @@ v1.0.0 is live at https://skills.fruitlabs.online (163 skills, 24 domains). Keep
 - 2026-12-18: The site UI follows Fruit Design (user's main requirement): same tokens, self-hosted DM Sans, bar, hero, step blocks, cards, menu and search palette. Source of truth: fruit-labs-design/apps/web/src/app/globals.css. Header wordmark is "Fruit Skills".
 
 ## Log
-- 2026-12-23: Website fix pass; `?ref=` on /install/ could inject commands into the copied text, now only `main` or `vX.Y.Z` tags are accepted. Commit d235e0c, deployed (Worker version 6b6c2b54), checked live. Open: 8 dead links in skill `references/sources.md` (AWS SEC01-BP02, FOGRA39, LHDN, rsync, docker dial-stdio, FCM migration, Agorapulse, Brandwatch): needs a skills release; bump version, deploy right after push so checksums match.
+- 2026-12-23: 1.0.1 released (8 source links repaired, Malaysia e-invoice phase 4 and exemption checked on the LHDN page). Release order: push main, push tag, deploy the site at once so checksums match. Later: Firebase now prefers Installation IDs over registration tokens; the push guide still uses tokens.
+- 2026-12-23: Website fix pass; `?ref=` on /install/ could inject commands into the copied text, now only `main` or `vX.Y.Z` tags are accepted. Commit d235e0c, deployed (Worker version 6b6c2b54), checked live. The 8 dead source links were repaired in 1.0.1.
 - 2026-12-18: Repo public, tag v1.0.0, site live, linked from fruitlabs.online.
 - 2026-12-20: Home hero redesigned to match Fruit Brain: a cut orange whose slices are fields; you ask, one slice lifts out, the skill asks, does and checks. Files: `site/lib/hero.mjs`, `site/assets/hero.css`. Examples come from the real skills.
 - 2026-12-20: New hero and the Fruit Design look deployed to https://skills.fruitlabs.online (version cd045d77) and pushed.

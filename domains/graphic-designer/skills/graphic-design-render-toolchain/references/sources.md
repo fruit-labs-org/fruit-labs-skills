@@ -7,7 +7,8 @@
 - ImageMagick command-line options (`-black-point-compensation`, `-intent`, `-profile`, `-density`): https://imagemagick.org/command-line-options/
 - Ghostscript pdfwrite (`ColorConversionStrategy`, `PDFX`, `PDFSETTINGS` notes): https://ghostscript.readthedocs.io/en/latest/VectorDevices.html
 - Ghostscript colour management (`-sOutputICCProfile`, `-dRenderIntent`, `-dBlackPtComp`): https://ghostscript.readthedocs.io/en/latest/GhostscriptColorManagement.html
-- ICC profile registry (FOGRA39, FOGRA51/52, GRACoL): https://registry.color.org/profile-registry/ and https://www.color.org/FOGRA39.xalter
+- ICC profile registry (FOGRA39, FOGRA51/52, GRACoL): https://registry.color.org/profile-registry/
+- FOGRA39 characterisation data (ISO 12647-2 coated offset; the page points to eci.org for the ICC profiles; checked 2026-12-23): https://registry.color.org/cmyk-registry/fogra39
 - Fogra characterisation data: https://fogra.org/en/downloads/work-tools/characterisation-data
 - FOGRA39 vs FOGRA51 practical notes (vendor article; treat as secondary): https://old.aldertech.com/?p=1007197
 - rembg (CLI, models, edge flags, licence): https://github.com/danielgatis/rembg

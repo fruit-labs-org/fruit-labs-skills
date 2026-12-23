@@ -4,7 +4,7 @@
 - **Views**: number of times content was played or displayed, including repeat views. Replaced **Impressions** and **Plays** (API changes through 2024–2025; dashboards switched in early 2025). Older posts may still show impressions in some exports.
 - **Reach**: unique accounts that saw the content at least once. Views ≥ Reach.
 - **Interactions**: likes, comments, shares, saves (and replies for Stories).
-- **Engagement rate**: not a native Meta metric. Tools now often use Views as the denominator, which gives lower rates than the old impressions-based ones. State your formula. Recommended: `interactions / reach` per post, median across posts.
+- **Engagement rate**: not a native Meta metric. Tools now often use Views as the denominator, which can make rates look lower than the old impressions-based ones. State your formula. Recommended: `interactions / reach` per post, median across posts.
 - **Follows**: follows attributed to a post (where shown).
 - API note: `video_views` and `impressions` are deprecated for new media; `views` is available for media and user insights.
 
