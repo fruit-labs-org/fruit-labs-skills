@@ -9,3 +9,4 @@ Nothing is posted, sent or launched without the user's explicit approval for tha
 - **social-paid-ads** (starter): Meta and Google campaign plans: objective, structure, creative specs, tracking and a policy pre-check including special ad categories.
 - **social-posting-workflow** (proven): pre-flight, scheduling and ADB-assisted posting from a computer to an Android phone, screenshot after every step, approval before Share.
 - **social-announcement-messages** (proven): polite, minimal WhatsApp/LinkedIn/email launch messages: no emoji, the link, "Watch in 4K with headphones." Drafts only.
+- **social-release-everywhere** (proven): release one video on every platform with a tracker and pre-checks.

@@ -9,3 +9,4 @@ Each skill is researched against official 2026 docs (Meta WhatsApp, Stripe, Razo
 - **payment-gateway-integration** (starter): Stripe, Razorpay, PayPal or ToyyibPay with server-side orders, verified webhooks, idempotency, refunds, reconciliation and PCI SAQ scoping.
 - **ai-training-workshop** (starter): hands-on AI workshop for business teams with needs analysis, exercises, an acceptable-use policy and Kirkpatrick evaluation.
 - **llm-app-engineering** (starter): prompts, golden-set evals, LLM-as-judge calibration, cost control (caching, batching, routing) and secure MCP servers (spec 2026-07-28).
+- **ai-in-app-assistant** (starter): an in-app bot that does what the user may do, with confirm, limits, cost and an off switch.

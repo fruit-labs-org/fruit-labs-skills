@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (2026-12-29)
+Eight new skills, 171 in total:
+- `3d-cloud-gpu-render`, `3d-human-motion`
+- `web-admin-panel`, `web-page-quality-standard`, `ai-in-app-assistant`
+- `motion-cartoon-reel`, `video-retail-footage-reel`, `social-release-everywhere`
+
 ## 1.0.1 (2026-12-23)
 - Replaced eight dead source links in eight skills: `web-hosting-deploy`, `docker-remote-wsl2`, `graphic-design-render-toolchain`, `billing-pos-software`, `safe-storage-cleanup`, `mobile-android-app`, `mobile-cross-platform-app` and `social-analytics-report`.
 - `billing-pos-software`: the Malaysia e-Invoice phases now follow the official LHDN timeline, including phase 4 (up to MYR 5 million, from 1 January 2026) and the exemption below MYR 3 million.

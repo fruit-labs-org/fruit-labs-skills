@@ -11,5 +11,7 @@ Every skill shows the work on localhost first, deploys only after approval, puts
 - **web-redesign** (starter): redesign or rebuild an existing site without losing traffic, content or conversions.
 - **web-frontend-engineering** (proven): React/Next.js front-end engineering with performance and accessibility.
 - **web-backend-api** (starter): Node/Python APIs on Postgres with auth, testing and security.
+- **web-admin-panel** (proven): admin tables with search, filter, sort, export and editable roles.
+- **web-page-quality-standard** (proven): what every website and shop page must have before it ships.
 
 Start with `CHEATSHEET.md` for the rules every web job follows.

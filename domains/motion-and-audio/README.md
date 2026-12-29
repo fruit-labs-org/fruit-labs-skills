@@ -10,3 +10,4 @@ The house style is simple and elegant: few elements, few transitions, soft music
 - **subtitles-translation** (starter): SRT/WebVTT with professional timing rules, translation, burn-in and an automatic checker.
 - **motion-2d-explainer** (starter): script, storyboard, animatic and 2D explainer animation in After Effects or code, with all formats.
 - **motion-logo-intro** (starter): animated logo intros, stings and end cards with a sound logo, alpha and Lottie exports.
+- **motion-cartoon-reel** (proven): a code-drawn cartoon reel or ad with spoken voice and lip sync.

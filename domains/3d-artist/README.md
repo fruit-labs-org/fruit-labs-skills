@@ -14,3 +14,5 @@ Each skill has a quality bar and a verify step; scripts were tested in headless 
 - **web-3d-viewer-ar** (starter): GLB/USDZ export and a model-viewer page with AR.
 - **ar-vr-experience** (starter): pick a platform, budget assets and test an AR or VR experience.
 - **ar-filter** (starter): social AR filters on platforms that accept creators (Meta Spark is closed).
+- **3d-cloud-gpu-render** (proven): render on a rented GPU: test the package, estimate time and cost, verify, destroy.
+- **3d-human-motion** (starter): a moving person in Blender: reuse recorded motion, retarget, check feet and collisions.
